@@ -4,7 +4,7 @@
 @source '../../storage/framework/views/*.php';
 
 /*
- * Cobalt Flow — tokens del sistema de diseño (ver docs/ESPECIFICACION_WIZARD.md).
+ * Cobalt Flow — tokens del sistema de diseño.
  * Cada token genera utilidades de Tailwind: --color-cobalt-600 → bg-cobalt-600,
  * --shadow-card → shadow-card, etc.
  */

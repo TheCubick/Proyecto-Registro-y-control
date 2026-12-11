@@ -8,7 +8,7 @@ use Illuminate\Http\Request;
  * Controlador de usuarios (plantilla de recurso).
  *
  * Pendiente de implementar: aún no tiene rutas registradas en `routes/web.php`.
- * Ver docs/ROADMAP_BACKEND_PENDIENTE.md para el diseño del CRUD de usuarios y roles.
+ * Ver docs/backend_rutas.md (§5–6) para los pendientes de usuarios y roles.
  */
 class UserController extends Controller
 {

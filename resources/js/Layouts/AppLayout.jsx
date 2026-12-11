@@ -21,7 +21,7 @@ const NAVIGATION = [
     { label: 'Departamentos', href: '/departamentos', icon: Building2 },
 ];
 
-/** Módulos del diseño que aún no tienen backend (ver docs/ROADMAP_BACKEND_PENDIENTE.md). */
+/** Módulos del diseño que aún no tienen backend (ver docs/backend_rutas.md). */
 const UPCOMING = [
     { label: 'Vehículos', icon: Car },
     { label: 'Usuarios y roles', icon: UserCog },

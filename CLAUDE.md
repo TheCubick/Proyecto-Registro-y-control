@@ -13,6 +13,8 @@ Sistema de Registro y Control de Accesos (curso de Laravel): registra personas y
 
 Stack: PHP 8.4 / Laravel 13, Inertia.js 3 + React 19, Vite 8, Tailwind 4, PostgreSQL en todos los entornos (local, tests y producción; SQLite eliminado).
 
+Entorno de desarrollo: el proyecto vive en WSL (Ubuntu) dentro de Windows, en `/home/pablo/proyectos/servicio_social`; los comandos se corren en la terminal de WSL y VS Code usa la extensión remota de WSL. Para abrir el servidor desde Windows, `localhost:8000` suele funcionar directo. Playwright/Chrome en WSL necesita librerías del sistema que se instalan con `sudo`.
+
 ## Comandos
 
 ```bash
