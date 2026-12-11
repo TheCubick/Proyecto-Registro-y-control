@@ -34,7 +34,7 @@ Flujo: `routes/web.php` → Controlador → Servicio → Modelo Eloquent, y el c
 - **FormRequests** (`app/Http/Requests/{Departments,Visitors,Visits}`) validan, con mensajes en español; el controlador no valida.
 - **Servicios** (`app/service/<modulo>/`) concentran el acceso a datos (con eager loading) y se inyectan por constructor en los controladores.
 - **Páginas React**: el nombre en `Inertia::render('Visits/Index')` corresponde a `resources/js/Pages/Visits/Index.jsx`. `Components/UI` y `Components/Forms` son presentacionales (solo props). Los flash messages se comparten en `HandleInertiaRequests` y se muestran con `FlashToaster` (sonner).
-- Producción: `Dockerfile` multi-etapa (al arrancar hace `migrate:fresh --seed`, ver "Estado"). `bootstrap/app.php` confía en el proxy de Render (`trustProxies`) y `AppServiceProvider` fuerza https en producción; sin eso los assets salen por http y la pantalla queda en blanco.
+- Producción: `Dockerfile` multi-etapa (al arrancar corre `migrate --force`, sin seeders). `bootstrap/app.php` confía en el proxy de Render (`trustProxies`) y `AppServiceProvider` fuerza https en producción; sin eso los assets salen por http y la pantalla queda en blanco.
 
 ## Convenciones y rarezas (no "arreglar" sin pedirlo)
 
@@ -51,7 +51,7 @@ Pendiente (detalle y pistas en `docs/backend_rutas.md` §5–6 y `docs/frontend_
 - **No hay autenticación**: todas las rutas son públicas y las FormRequests devuelven `authorize(): true`; la columna `users.role` no se usa. No existe RBAC.
 - `UserController` es plantilla vacía sin rutas. No existe el módulo de vehículos ni el botón "Marcar Salida".
 - `user_id` y `entry_time` de la visita los elige el operador desde el formulario (deberían salir del usuario autenticado y `now()`).
-- **Riesgo en producción**: el `CMD` del Dockerfile (línea 78) ejecuta `php artisan migrate:fresh --seed --force`, lo que borra toda la base de datos en cada arranque/redeploy y siembra un usuario con contraseña conocida (`guardia@registro.test` / `password`). Corregirlo antes de usar datos reales o activar login (B1).
+- Producción: el `CMD` del Dockerfile corre `php artisan migrate --force` (antes `migrate:fresh --seed --force`, que borraba la base en cada redeploy; corregido). Como ya no se siembra, la base de producción arranca vacía: no hay usuarios ni departamentos hasta crearlos.
 - Las tres claves foráneas de `visits` (`visitor_id`, `department_id`, `user_id`) tienen `ON DELETE CASCADE` (borrar un usuario borraría sus visitas, B6); `config/app.php` usa timezone UTC y `APP_LOCALE=en`.
 - `departments.name` y `visitors.identification_number` solo son únicos por validación; no hay índice `unique` en la BD (B5).
 - `Departmentscontroller::show()` está vacío aunque tiene ruta, y su `index()` no usa el servicio (B14).
