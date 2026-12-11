@@ -9,7 +9,7 @@ Sistema de Registro y Control de Accesos (curso de Laravel): registra personas y
 - `docs/frontend_rutas.md`: estructura y archivos de `resources/`, hallazgos del frontend.
 - `docs/comandos_importantes.md`: referencia de comandos artisan.
 
-`README.md` sigue citando documentos eliminados de `docs/` (`ROADMAP_BACKEND_PENDIENTE.md`, `DOCUMENTACION_TECNICA.md`, `MANUAL_USUARIO.md`, `ESPECIFICACION_WIZARD.md`, `DESIGN_SYSTEM.md`); recuperables con `git show HEAD:docs/<archivo>`.
+`README.md` es solo una presentación básica (sin instalación, pruebas ni estructura de carpetas, a propósito). Los documentos viejos de `docs/` (`ROADMAP_BACKEND_PENDIENTE.md`, `DOCUMENTACION_TECNICA.md`, `MANUAL_USUARIO.md`, `ESPECIFICACION_WIZARD.md`, `DESIGN_SYSTEM.md`) fueron eliminados; recuperables con `git show HEAD:docs/<archivo>`.
 
 Stack: PHP 8.4 / Laravel 13, Inertia.js 3 + React 19, Vite 8, Tailwind 4, PostgreSQL en todos los entornos (local, tests y producción; SQLite eliminado).
 
@@ -34,7 +34,7 @@ Flujo: `routes/web.php` → Controlador → Servicio → Modelo Eloquent, y el c
 - **FormRequests** (`app/Http/Requests/{Departments,Visitors,Visits}`) validan, con mensajes en español; el controlador no valida.
 - **Servicios** (`app/service/<modulo>/`) concentran el acceso a datos (con eager loading) y se inyectan por constructor en los controladores.
 - **Páginas React**: el nombre en `Inertia::render('Visits/Index')` corresponde a `resources/js/Pages/Visits/Index.jsx`. `Components/UI` y `Components/Forms` son presentacionales (solo props). Los flash messages se comparten en `HandleInertiaRequests` y se muestran con `FlashToaster` (sonner).
-- Producción: `Dockerfile` multi-etapa (el README dice que al arrancar corre `migrate --force`; el Dockerfile real hace `migrate:fresh --seed`, ver "Estado"). `bootstrap/app.php` confía en el proxy de Render (`trustProxies`) y `AppServiceProvider` fuerza https en producción; sin eso los assets salen por http y la pantalla queda en blanco.
+- Producción: `Dockerfile` multi-etapa (al arrancar hace `migrate:fresh --seed`, ver "Estado"). `bootstrap/app.php` confía en el proxy de Render (`trustProxies`) y `AppServiceProvider` fuerza https en producción; sin eso los assets salen por http y la pantalla queda en blanco.
 
 ## Convenciones y rarezas (no "arreglar" sin pedirlo)
 
@@ -51,7 +51,7 @@ Pendiente (detalle y pistas en `docs/backend_rutas.md` §5–6 y `docs/frontend_
 - **No hay autenticación**: todas las rutas son públicas y las FormRequests devuelven `authorize(): true`; la columna `users.role` no se usa. No existe RBAC.
 - `UserController` es plantilla vacía sin rutas. No existe el módulo de vehículos ni el botón "Marcar Salida".
 - `user_id` y `entry_time` de la visita los elige el operador desde el formulario (deberían salir del usuario autenticado y `now()`).
-- **Riesgo en producción**: el `CMD` del Dockerfile (línea 78) ejecuta `php artisan migrate:fresh --seed --force`, lo que borra toda la base de datos en cada arranque/redeploy y siembra un usuario con contraseña conocida (`guardia@registro.test` / `password`). El README afirma que ya no se siembra y que solo corre `migrate --force`, pero el Dockerfile no coincide (commits recientes "Fix: dockerfile"). Corregirlo antes de usar datos reales o activar login (B1).
+- **Riesgo en producción**: el `CMD` del Dockerfile (línea 78) ejecuta `php artisan migrate:fresh --seed --force`, lo que borra toda la base de datos en cada arranque/redeploy y siembra un usuario con contraseña conocida (`guardia@registro.test` / `password`). Corregirlo antes de usar datos reales o activar login (B1).
 - Las tres claves foráneas de `visits` (`visitor_id`, `department_id`, `user_id`) tienen `ON DELETE CASCADE` (borrar un usuario borraría sus visitas, B6); `config/app.php` usa timezone UTC y `APP_LOCALE=en`.
 - `departments.name` y `visitors.identification_number` solo son únicos por validación; no hay índice `unique` en la BD (B5).
 - `Departmentscontroller::show()` está vacío aunque tiene ruta, y su `index()` no usa el servicio (B14).
