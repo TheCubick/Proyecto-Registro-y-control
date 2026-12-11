@@ -11,6 +11,7 @@ services:
     plan: free
     dockerfilePath: ./Dockerfile
     dockerContext: .
+    healthCheckPath: /up
     envVars:
       - key: APP_ENV
         value: production
