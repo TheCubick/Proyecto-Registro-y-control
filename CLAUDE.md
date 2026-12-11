@@ -11,19 +11,19 @@ Sistema de Registro y Control de Accesos (curso de Laravel): registra personas y
 
 `README.md` sigue citando documentos eliminados de `docs/` (`ROADMAP_BACKEND_PENDIENTE.md`, `DOCUMENTACION_TECNICA.md`, `MANUAL_USUARIO.md`, `ESPECIFICACION_WIZARD.md`, `DESIGN_SYSTEM.md`); recuperables con `git show HEAD:docs/<archivo>`.
 
-Stack: PHP 8.4 / Laravel 13, Inertia.js 3 + React 19, Vite 8, Tailwind 4, SQLite (local/tests) y PostgreSQL (producción en Render vía Docker).
+Stack: PHP 8.4 / Laravel 13, Inertia.js 3 + React 19, Vite 8, Tailwind 4, PostgreSQL en todos los entornos (local, tests y producción; SQLite eliminado).
 
 ## Comandos
 
 ```bash
 composer run dev                          # servidor + Vite en una terminal (alternativa: `php artisan serve` y `npm run dev` por separado)
 npm run build                             # genera public/build (sin esto: "Vite manifest not found")
-php artisan migrate --seed                # requiere database/database.sqlite (touch) y APP_KEY
+php artisan migrate --seed                # requiere Postgres local (base servicio_social, rol curso, ver .env) y APP_KEY
 composer test                             # limpia config y corre toda la suite
 php artisan test --filter=VisitsCrudTest  # un archivo / un método
 ```
 
-No hay linter ni tests de frontend configurados. Las pruebas usan SQLite en memoria (`phpunit.xml`); hay solo Feature tests de los 3 CRUD.
+No hay linter ni tests de frontend configurados. Las pruebas usan la base Postgres `servicio_social_test` (`phpunit.xml`); hay solo Feature tests de los 3 CRUD.
 
 ## Arquitectura
 

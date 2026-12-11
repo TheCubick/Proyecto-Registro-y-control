@@ -50,7 +50,7 @@ El plan detallado de lo que falta está en [docs/ROADMAP_BACKEND_PENDIENTE.md](d
 | Puente backend–frontend | Inertia.js 3 (`inertiajs/inertia-laravel` + `@inertiajs/react`) |
 | Frontend | React 19, Vite 8 |
 | Estilos y UI | Tailwind CSS 4, sistema de diseño **Cobalt Flow** (`#3d52d5` / `#eaf0f9`), iconos `lucide-react`, notificaciones `sonner` |
-| Base de datos | SQLite (local y pruebas) · PostgreSQL (producción) |
+| Base de datos | PostgreSQL (local, pruebas y producción) |
 | Pruebas | PHPUnit 12 (Feature Tests) |
 | Infraestructura | Docker (PHP 8.4 + Apache + Node.js LTS), Render (PaaS) con despliegue automático desde GitHub |
 
@@ -72,7 +72,7 @@ flowchart LR
         C --> S["Servicios<br/>app/service"]
         S --> M["Modelos Eloquent"]
     end
-    DB[("SQLite / PostgreSQL")]
+    DB[("PostgreSQL")]
 
     R -- "petición Inertia (XHR)" --> RT
     M --> DB
@@ -176,10 +176,11 @@ erDiagram
 
 | Herramienta | Versión |
 |---|---|
-| PHP | 8.3 o superior (producción usa 8.4) con `pdo_sqlite`, `mbstring`, `xml`, `curl`, `zip`, `bcmath` |
+| PHP | 8.3 o superior (producción usa 8.4) con `pdo_pgsql`, `mbstring`, `xml`, `curl`, `zip`, `bcmath` |
 | Composer | 2.x |
 | Node.js | 22 LTS (recomendado instalar con NVM) |
 | Git | 2.x |
+| PostgreSQL | 16 o superior (`sudo apt install postgresql`) |
 
 > Clona el proyecto dentro del sistema de archivos de Linux (`~/proyectos/`), no en `/mnt/c/`, para que Vite y Composer funcionen a velocidad normal.
 
@@ -193,9 +194,14 @@ composer install
 npm install
 
 # 2. Configurar el entorno
-cp .env.example .env
+cp .env.example .env     # ajusta DB_USERNAME y DB_PASSWORD
 php artisan key:generate
-touch database/database.sqlite
+
+# Crear rol y bases en PostgreSQL (una sola vez)
+sudo -u postgres psql -c "CREATE ROLE curso LOGIN PASSWORD 'tu_clave' CREATEDB;"
+sudo -u postgres createdb -O curso curso_laravel
+sudo -u postgres createdb -O curso curso_laravel_test   # para las pruebas
+
 php artisan migrate --seed
 
 # 3. Levantar los servidores (dos terminales)
@@ -210,7 +216,7 @@ Abre **http://localhost:8000** en el navegador de Windows.
 | Problema | Solución |
 |---|---|
 | `Vite manifest not found` | Ejecuta `npm run dev` o `npm run build` |
-| `could not find driver` | `sudo apt install php8.4-sqlite3` |
+| `could not find driver` | `sudo apt install php-pgsql` (extensión `pdo_pgsql`) |
 | `No application encryption key` | `php artisan key:generate` |
 | `no such table` | `php artisan migrate` |
 
@@ -224,7 +230,7 @@ php artisan test --filter=VisitsCrudTest  # un archivo
 composer test                             # limpia caché de configuración y ejecuta
 ```
 
-Las pruebas usan SQLite en memoria (`phpunit.xml`) y nunca tocan la base de datos de producción. Estado actual: **29 pruebas, 164 aserciones, 0 fallos**.
+Las pruebas usan la base PostgreSQL `curso_laravel_test` (`phpunit.xml`), nunca la de desarrollo ni la de producción. Estado actual: **29 pruebas, 164 aserciones, 0 fallos**.
 
 | Archivo | Cubre |
 |---|---|
