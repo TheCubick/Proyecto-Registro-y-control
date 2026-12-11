@@ -27,5 +27,35 @@ Homestead.yaml
 Thumbs.db
 tempCodeRunnerFile.*
 
+## Variables de entorno (solo se versiona .env.example)
+.env.*
+!.env.example
+
+## Claude Code: configuración y archivos temporales locales
+/.claude/settings.local.json
+/.claude/worktrees/
+/.playwright-mcp/
+
+## Playwright: capturas, reportes y navegadores descargados
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+
+## Logs de gestores de paquetes y archivos temporales de editores
+npm-debug.log*
+yarn-error.log*
+*.swp
+*~
+
+## Bases de datos, volcados y respaldos locales (la BD es PostgreSQL)
+/database/*.sqlite*
+*.dump
+*.sql
+/backups/
+
+## Llaves y certificados
+*.pem
+
 ## Carpeta de docs --> se encuentra todo la info jajaja por si dejo de trabajar y allí lo leo jajajaja
 /docs/
