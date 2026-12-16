@@ -30,22 +30,22 @@ class Departmentscontroller extends Controller
     /**
      * Lista los departamentos, 10 por página.
      *
-     * @return \Inertia\Response Página React `Departments/Index` con la prop `departments`.
+     * @return \Inertia\Response Página React `Departamentos/Indice` con la prop `departments`.
      */
     public function index()
     {
         $departments = departments::paginate(10);
-        return Inertia::render('Departments/Index', compact('departments'));
+        return Inertia::render('Departamentos/Indice', compact('departments'));
     }
 
     /**
      * Muestra el formulario de alta.
      *
-     * @return \Inertia\Response Página React `Departments/Form`.
+     * @return \Inertia\Response Página React `Departamentos/Formulario`.
      */
     public function create()
     {
-        return Inertia::render('Departments/Form');
+        return Inertia::render('Departamentos/Formulario');
     }
 
     /**
@@ -76,12 +76,12 @@ class Departmentscontroller extends Controller
      * Muestra el formulario de edición.
      *
      * @param  int  $id
-     * @return \Inertia\Response Página React `Departments/Form` con la prop `department`.
+     * @return \Inertia\Response Página React `Departamentos/Formulario` con la prop `department`.
      */
     public function edit(int $id)
     {
         $department = $this->departmentService->find($id);
-        return Inertia::render('Departments/Form', compact('department'));
+        return Inertia::render('Departamentos/Formulario', compact('department'));
     }
 
     /**

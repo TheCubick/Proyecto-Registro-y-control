@@ -24,23 +24,23 @@ class VisitorController extends Controller
     /**
      * Lista los visitantes, 10 por página.
      *
-     * @return \Inertia\Response Página React `Visitors/Index` con la prop `visitors`.
+     * @return \Inertia\Response Página React `Visitantes/Indice` con la prop `visitors`.
      */
     public function index()
     {
         $visitors = $this->visitorService->getAll();
 
-        return Inertia::render('Visitors/Index', compact('visitors'));
+        return Inertia::render('Visitantes/Indice', compact('visitors'));
     }
 
     /**
      * Muestra el formulario de alta.
      *
-     * @return \Inertia\Response Página React `Visitors/Form`.
+     * @return \Inertia\Response Página React `Visitantes/Formulario`.
      */
     public function create()
     {
-        return Inertia::render('Visitors/Form');
+        return Inertia::render('Visitantes/Formulario');
     }
 
     /**
@@ -62,26 +62,26 @@ class VisitorController extends Controller
      * Muestra el detalle de un visitante.
      *
      * @param  int  $id
-     * @return \Inertia\Response Página React `Visitors/Show` con la prop `visitor`.
+     * @return \Inertia\Response Página React `Visitantes/Detalle` con la prop `visitor`.
      */
     public function show(int $id)
     {
         $visitor = $this->visitorService->find($id);
 
-        return Inertia::render('Visitors/Show', compact('visitor'));
+        return Inertia::render('Visitantes/Detalle', compact('visitor'));
     }
 
     /**
      * Muestra el formulario de edición.
      *
      * @param  int  $id
-     * @return \Inertia\Response Página React `Visitors/Form` con la prop `visitor`.
+     * @return \Inertia\Response Página React `Visitantes/Formulario` con la prop `visitor`.
      */
     public function edit(int $id)
     {
         $visitor = $this->visitorService->find($id);
 
-        return Inertia::render('Visitors/Form', compact('visitor'));
+        return Inertia::render('Visitantes/Formulario', compact('visitor'));
     }
 
     /**

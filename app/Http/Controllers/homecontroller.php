@@ -13,10 +13,10 @@ class homecontroller extends Controller
     /**
      * Muestra el panel principal.
      *
-     * @return \Inertia\Response Página React `Home/Index`.
+     * @return \Inertia\Response Página React `Inicio/Indice`.
      */
     public function __invoke()
     {
-        return Inertia::render('Home/Index');
+        return Inertia::render('Inicio/Indice');
     }
 }

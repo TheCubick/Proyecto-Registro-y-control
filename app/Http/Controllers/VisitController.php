@@ -28,23 +28,23 @@ class VisitController extends Controller
     /**
      * Lista las visitas con sus relaciones, 10 por página.
      *
-     * @return \Inertia\Response Página React `Visits/Index` con la prop `visits`.
+     * @return \Inertia\Response Página React `Visitas/Indice` con la prop `visits`.
      */
     public function index()
     {
         $visits = $this->visitService->getAll();
 
-        return Inertia::render('Visits/Index', compact('visits'));
+        return Inertia::render('Visitas/Indice', compact('visits'));
     }
 
     /**
      * Muestra el formulario de alta con los catálogos ordenados alfabéticamente.
      *
-     * @return \Inertia\Response Página React `Visits/Form` con `visitors`, `departments` y `users`.
+     * @return \Inertia\Response Página React `Visitas/Formulario` con `visitors`, `departments` y `users`.
      */
     public function create()
     {
-        return Inertia::render('Visits/Form', [
+        return Inertia::render('Visitas/Formulario', [
             'visitors' => visitors::orderBy('full_name')->get(),
             'departments' => departments::orderBy('name')->get(),
             'users' => User::orderBy('name')->get(),
@@ -70,26 +70,26 @@ class VisitController extends Controller
      * Muestra el detalle de una visita.
      *
      * @param  int  $id
-     * @return \Inertia\Response Página React `Visits/Show` con la prop `visit`.
+     * @return \Inertia\Response Página React `Visitas/Detalle` con la prop `visit`.
      */
     public function show(int $id)
     {
         $visit = $this->visitService->find($id);
 
-        return Inertia::render('Visits/Show', compact('visit'));
+        return Inertia::render('Visitas/Detalle', compact('visit'));
     }
 
     /**
      * Muestra el formulario de edición con la visita y los catálogos.
      *
      * @param  int  $id
-     * @return \Inertia\Response Página React `Visits/Form`.
+     * @return \Inertia\Response Página React `Visitas/Formulario`.
      */
     public function edit(int $id)
     {
         $visit = $this->visitService->find($id);
 
-        return Inertia::render('Visits/Form', [
+        return Inertia::render('Visitas/Formulario', [
             'visit' => $visit,
             'visitors' => visitors::orderBy('full_name')->get(),
             'departments' => departments::orderBy('name')->get(),

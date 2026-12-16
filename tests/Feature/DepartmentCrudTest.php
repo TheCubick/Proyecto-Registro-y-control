@@ -21,7 +21,7 @@ class DepartmentCrudTest extends TestCase
 
         $response->assertStatus(200);
         $response->assertInertia(fn ($page) => $page
-            ->component('Departments/Index')
+            ->component('Departamentos/Indice')
             ->has('departments.data', 1)
             ->where('departments.data.0.id', $department->id));
     }
@@ -31,7 +31,7 @@ class DepartmentCrudTest extends TestCase
         $response = $this->get(route('departments.create'));
 
         $response->assertOk();
-        $response->assertInertia(fn ($page) => $page->component('Departments/Form'));
+        $response->assertInertia(fn ($page) => $page->component('Departamentos/Formulario'));
     }
 
     public function test_create(): void
@@ -85,7 +85,7 @@ class DepartmentCrudTest extends TestCase
 
         $response->assertOk();
         $response->assertInertia(fn ($page) => $page
-            ->component('Departments/Form')
+            ->component('Departamentos/Formulario')
             ->where('department.id', $department->id)
             ->where('department.name', 'Soporte')
             ->where('department.building_floor', 'Piso 2'));

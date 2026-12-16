@@ -53,7 +53,7 @@ class VisitsCrudTest extends TestCase
 
         $response->assertStatus(200);
         $response->assertInertia(fn ($page) => $page
-            ->component('Visits/Index')
+            ->component('Visitas/Indice')
             ->has('visits.data', 1)
             ->where('visits.data.0.reason', 'Mantenimiento de servidores'));
     }
@@ -61,7 +61,7 @@ class VisitsCrudTest extends TestCase
     public function test_formcreate():void{
         $response = $this->get(route('visits.create'));
         $response->assertOk();
-        $response->assertInertia(fn ($page) => $page->component('Visits/Form'));
+        $response->assertInertia(fn ($page) => $page->component('Visitas/Formulario'));
     }
 
     public function test_create():void{
@@ -120,7 +120,7 @@ class VisitsCrudTest extends TestCase
 
         $response->assertOk();
         $response->assertInertia(fn ($page) => $page
-            ->component('Visits/Form')
+            ->component('Visitas/Formulario')
             ->where('visit.id', $visita->id)
             ->where('visit.reason', 'Mantenimiento'));
     }

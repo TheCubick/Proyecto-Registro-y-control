@@ -33,19 +33,32 @@ Flujo: `routes/web.php` → Controlador → Servicio → Modelo Eloquent, y el c
 
 - **FormRequests** (`app/Http/Requests/{Departments,Visitors,Visits}`) validan, con mensajes en español; el controlador no valida.
 - **Servicios** (`app/service/<modulo>/`) concentran el acceso a datos (con eager loading) y se inyectan por constructor en los controladores.
-- **Páginas React**: el nombre en `Inertia::render('Visits/Index')` corresponde a `resources/js/Pages/Visits/Index.jsx`. `Components/UI` y `Components/Forms` son presentacionales (solo props). Los flash messages se comparten en `HandleInertiaRequests` y se muestran con `FlashToaster` (sonner).
+- **Páginas React**: el nombre en `Inertia::render('Visitas/Indice')` corresponde a `resources/js/Paginas/Visitas/Indice.jsx`. `Componentes/Interfaz` y `Componentes/Formularios` son presentacionales (solo props). Los flash messages se comparten en `HandleInertiaRequests` y se muestran con `AvisosFlash` (sonner).
+- **Estructura de `resources/js/`** (carpetas y archivos en español, PascalCase sin acentos; los componentes React deben empezar con mayúscula). El punto de entrada `app.jsx` y `bootstrap.js` conservan su nombre. `config/inertia.php` apunta a `js/Paginas`.
+
+  | Carpeta | Contenido |
+  | --- | --- |
+  | `Paginas/<Modulo>/` | Una carpeta por módulo (`Departamentos`, `Visitantes`, `Visitas`, `Inicio`). Nombres fijos: `Indice` (listado), `Formulario` (alta y edición), `Detalle` (ficha) |
+  | `Disenos/` | Plantilla general: `DisenoApp` (barra lateral, navegación) |
+  | `Componentes/Interfaz/` | Piezas básicas: `Boton` (`EnlaceBoton`), `Tarjeta` (`EncabezadoTarjeta`), `Tabla` (`EncabezadoTabla`, `CuerpoTabla`, `FilaTabla`, `Celda`), `Insignia` (`InsigniaEstado`), `Modal` (`DialogoConfirmacion`), `Paginacion`, `EncabezadoPagina`, `EstadoVacio`, `TarjetaEstadistica`, `DatoDetalle`, `IconoCuadro`, `Avatar` |
+  | `Componentes/Formularios/` | `CampoFormulario` (`CampoTexto`, `CampoSeleccion`), `ContenedorFormulario` (`PanelFormulario`, `SeccionFormulario`, `AccionesFormulario`), `IndicadorPasos` |
+  | `Componentes/Retroalimentacion/` | `AvisosFlash` |
+  | `Componentes/Visitas/` | Componentes propios de un módulo: `AsistenteVisita` |
+  | `utilidades/` | Funciones sin JSX: `formato` (fechas, iniciales), `movimiento` (animaciones framer-motion), `estadoVisita` (colores e iconos por estado) |
+
+  Al crear algo nuevo: página → `Paginas/<Modulo>/`; pieza reutilizable → `Componentes/Interfaz`; formulario → `Componentes/Formularios`; componente de un solo módulo → `Componentes/<Modulo>/`. Los nombres de props, variables y funciones de `utilidades/` siguen en inglés.
 - Producción: `Dockerfile` multi-etapa (al arrancar corre `migrate --force`, sin seeders). `bootstrap/app.php` confía en el proxy de Render (`trustProxies`) y `AppServiceProvider` fuerza https en producción; sin eso los assets salen por http y la pantalla queda en blanco.
 
 ## Convenciones y rarezas (no "arreglar" sin pedirlo)
 
-- Nombres no estándar a propósito/por historia: modelos en minúscula y plural (`departments`, `visitors`, `visits`), `homecontroller`, `Departmentscontroller`, namespace `App\service` (minúscula). Seguirlos al tocar código existente; el renombrado es un refactor final pendiente (B15 en `docs/backend_rutas.md`).
+- Nombres no estándar a propósito/por historia (backend; el frontend ya se renombró a español, ver estructura arriba): modelos en minúscula y plural (`departments`, `visitors`, `visits`), `homecontroller`, `Departmentscontroller`, namespace `App\service` (minúscula). Seguirlos al tocar código existente; el renombrado es un refactor final pendiente (B15 en `docs/backend_rutas.md`).
 - Rutas en español (`/departamentos`, `/visitantes`, `/visitas`) con nombres en inglés (`visits.index`) y parámetro `{id}` (no route-model binding; los servicios usan `findOrFail`).
 - Colores fijos por módulo (Visitas = cobalto, Visitantes = cielo, Departamentos = violeta) y por estado (dentro = esmeralda, completado = gris, cancelado = rosa); sistema de diseño "Cobalt Flow" (`#3d52d5`).
 - Estados de visita: `dentro | completado | cancelado`; roles de usuario: `admin | recepcion | guardia`.
 
 ## Estado (al 2026-12-10)
 
-Hecho: CRUD de departamentos, visitantes y visitas con UI React (último commit: rediseño con `VisitWizard`, `Modal`, `Stepper`, animaciones framer-motion).
+Hecho: CRUD de departamentos, visitantes y visitas con UI React (último commit: rediseño con `AsistenteVisita`, `Modal`, `IndicadorPasos`, animaciones framer-motion).
 
 Pendiente (detalle y pistas en `docs/backend_rutas.md` §5–6 y `docs/frontend_rutas.md` §6–7):
 - **No hay autenticación**: todas las rutas son públicas y las FormRequests devuelven `authorize(): true`; la columna `users.role` no se usa. No existe RBAC.

@@ -22,7 +22,7 @@ class VisitorsCrudTest extends TestCase
         $response = $this->get(route('visitors.index'));
         $response->assertStatus(200);
         $response->assertInertia(fn ($page) => $page
-            ->component('Visitors/Index')
+            ->component('Visitantes/Indice')
             ->has('visitors.data', 1)
             ->where('visitors.data.0.id', $prueba->id));
     }
@@ -31,7 +31,7 @@ class VisitorsCrudTest extends TestCase
     public function test_formcreate():void{
         $response = $this->get(route('visitors.create'));
         $response->assertOk();
-        $response->assertInertia(fn ($page) => $page->component('Visitors/Form'));
+        $response->assertInertia(fn ($page) => $page->component('Visitantes/Formulario'));
     }
 
     // guarda datos
@@ -88,7 +88,7 @@ class VisitorsCrudTest extends TestCase
 
         $response->assertOk();
         $response->assertInertia(fn ($page) => $page
-            ->component('Visitors/Form')
+            ->component('Visitantes/Formulario')
             ->where('visitor.id', $prueba->id)
             ->where('visitor.identification_number', 'vst-1111'));
     }
