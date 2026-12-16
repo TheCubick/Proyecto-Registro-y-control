@@ -22,13 +22,13 @@ class VisitorController extends Controller
     }
 
     /**
-     * Lista los visitantes, 10 por página.
+     * Lista los visitantes, 32 por página.
      *
      * @return \Inertia\Response Página React `Visitantes/Indice` con la prop `visitors`.
      */
     public function index()
     {
-        // Consulta paginada (10 por página) a través del servicio.
+        // Consulta paginada (32 por página) a través del servicio.
         $visitors = $this->visitorService->getAll();
 
         // Responde con la página React indicada y le pasa los datos como props.

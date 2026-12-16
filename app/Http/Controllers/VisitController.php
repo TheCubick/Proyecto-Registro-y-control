@@ -26,7 +26,7 @@ class VisitController extends Controller
     }
 
     /**
-     * Lista las visitas con sus relaciones, 10 por página.
+     * Lista las visitas con sus relaciones, 32 por página.
      *
      * @return \Inertia\Response Página React `Visitas/Indice` con la prop `visits`.
      */

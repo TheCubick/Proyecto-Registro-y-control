@@ -15,7 +15,7 @@ class VisitService
 {
     /**
      * Lista las visitas con visitante, departamento y usuario, de la entrada más
-     * reciente a la más antigua, 10 por página.
+     * reciente a la más antigua, 32 por página.
      *
      * @return LengthAwarePaginator
      */
@@ -24,7 +24,7 @@ class VisitService
         // Eager loading: trae las relaciones en la misma consulta (evita N+1).
         return visits::with(['visitor', 'department', 'user'])
             ->latest('entry_time')
-            ->paginate(10);
+            ->paginate(32);
     }
 
     /**

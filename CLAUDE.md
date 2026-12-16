@@ -51,7 +51,11 @@ Flujo: `routes/web.php` → Controlador → Servicio → Modelo Eloquent, y el c
 
 ## Modo oscuro
 
-Sin librerías: la clase `dark` en `<html>` (la pone `InterruptorTema`, se guarda en `localStorage` como `tema`, y un script de `app.blade.php` la aplica antes de pintar). En `resources/css/app.css` el bloque `.dark` redefine las variables de color (escala `slate` invertida, tonos suaves de cada color, `--color-surface`), así que las clases existentes no llevan `dark:`. Para fondos de tarjetas, tablas y campos usar `bg-surface` (no `bg-white`); `text-white` sigue siendo blanco fijo para botones de color.
+Sin librerías: la clase `dark` en `<html>` (la pone `InterruptorTema`, se guarda en `localStorage` como `tema`, y un script de `app.blade.php` la aplica antes de pintar). En `resources/css/app.css` el bloque `.dark` redefine las variables de color (escala `slate` invertida, tonos suaves de cada color, `--color-surface`), así que las clases existentes no llevan `dark:`. Para fondos de tarjetas, tablas y campos usar `bg-surface` (no `bg-white`); `text-white` sigue siendo blanco fijo para botones de color; sobre paneles azules usar un color fijo (`text-[#dbe4ff]`), no `text-cobalt-100`, porque ese tono se oscurece en modo oscuro. El logo tiene dos versiones (`public/icons/logo.png` y `logo-oscuro.png`, ver `DisenoApp`): se alternan con `dark:hidden` / `hidden dark:block`. Al añadir un color nuevo con tonos suaves (50/100) o textos 600/700, definir su equivalente en el bloque `.dark`.
+
+## Herramientas de diseño instaladas
+
+Skills de terceros (`frontend-design`, `ui-ux-pro-max`, `karpathy-guidelines` y las que vienen con ellas) en `.agents/skills/`, enlazadas en `.claude/skills/`, y el MCP `shadcn` (config local de Claude Code). Todo está en `.gitignore` (`/.agents/`, `/.claude/skills/`, `/skills-lock.json`); se reinstalan con `npx skills add`. Al usarlas, respetar la estructura en español y el sistema "Cobalt Flow" de arriba.
 
 ## Comentarios en el código
 

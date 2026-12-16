@@ -14,14 +14,14 @@ use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 class VisitorService
 {
     /**
-     * Lista los visitantes del más reciente al más antiguo, 10 por página.
+     * Lista los visitantes del más reciente al más antiguo, 32 por página.
      *
      * @return LengthAwarePaginator
      */
     public function getAll(): LengthAwarePaginator
     {
-        // Más recientes primero, 10 por página.
-        return visitors::latest()->paginate(10);
+        // Más recientes primero, 32 por página.
+        return visitors::latest()->paginate(32);
     }
 
     /**

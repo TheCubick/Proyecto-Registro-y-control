@@ -2,10 +2,12 @@
 
 use App\Http\Controllers\homecontroller;
 use App\Http\Controllers\Departmentscontroller;
+use App\Http\Controllers\UserController;
 use App\Models\departments;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\VisitorController;
 use App\Http\Controllers\VisitController;
+use Illuminate\Routing\Route as RoutingRoute;
 
 // Inicio: controlador de acción única (__invoke).
 Route::get('/', homecontroller::class);
@@ -40,3 +42,12 @@ Route::get('/visitas/{id}', [VisitController::class, 'show'])->name('visits.show
 Route::get('/visitas/{id}/editar', [VisitController::class, 'edit'])->name('visits.edit');
 Route::put('/visitas/{id}', [VisitController::class, 'update'])->name('visits.update');
 Route::delete('/visitas/{id}', [VisitController::class, 'destroy'])->name('visits.destroy');
+
+// ---- USUARIOS (Admin, Recepcionista, Guardia) ----
+Route::get('/usuarios', [UserController::class, 'index'])->name('users.index');
+Route::get('/usuarios/crear', [UserController::class, 'create'])->name('users.create');
+Route::post('/usuarios', [UserController::class, 'store'])->name('users.store');
+Route::get('/usuarios/{id}', [UserController::class, 'show'])->name('users.show');
+Route::get('/usuarios/{id}/editar', [UserController::class, 'edit'])->name('users.edit');
+Route::put('/usuarios/{id}', [UserController::class, 'update'])->name('users.update');
+Route::delete('/usuarios/{id}', [UserController::class, 'destroy'])->name('users.destroy');

@@ -2,70 +2,116 @@
 
 namespace App\Http\Controllers;
 
+use App\service\users\UserService;
 use Illuminate\Http\Request;
+use Inertia\Inertia;
 
 /**
- * Controlador de usuarios (plantilla de recurso).
+ * Controlador del módulo de usuarios (rutas `users.*`).
  *
- * Pendiente de implementar: aún no tiene rutas registradas en `routes/web.php`.
- * Ver docs/backend_rutas.md (§5–6) para los pendientes de usuarios y roles.
+ * Recibe las peticiones y delega la persistencia a UserService; responde con
+ * páginas de Inertia o redirecciones con mensaje flash.
+ * Pendiente: FormRequests (`app/Http/Requests/Users`) y RBAC. Ver docs/backend_rutas.md (§5–6).
  */
 class UserController extends Controller
 {
+    private UserService $userService;
+
     /**
-     * Display a listing of the resource.
+     * @param  UserService  $userService  Servicio inyectado por el contenedor de Laravel.
      */
-    // Plantilla vacía sin rutas: aquí irá el módulo de usuarios y roles (pendiente).
-    public function index()
+    public function __construct(UserService $userService)
     {
-        //
+        $this->userService = $userService;
     }
 
     /**
-     * Show the form for creating a new resource.
+     * Lista los usuarios, 32 por página.
+     *
+     * @return \Inertia\Response Página React `Usuarios/Indice` con la prop `users`.
+     */
+    public function index()
+    {
+        // El servicio devuelve la consulta paginada.
+        $users = $this->userService->paginate(32);
+        // Responde con la página React indicada y le pasa los datos como props.
+        return Inertia::render('Usuarios/Indice', compact('users'));
+    }
+
+    /**
+     * Muestra el formulario de alta.
+     *
+     * @return \Inertia\Response Página React `Usuarios/Formulario`.
      */
     public function create()
     {
-        //
+        return Inertia::render('Usuarios/Formulario');
     }
 
     /**
-     * Store a newly created resource in storage.
+     * Guarda un nuevo usuario.
+     *
+     * @param  Request  $request  Pendiente: cambiar por un StoreUserRequest con validación.
+     * @return \Illuminate\Http\RedirectResponse Redirección a `users.index` con mensaje flash.
      */
     public function store(Request $request)
     {
-        //
+        // TODO: validar con una FormRequest; mientras tanto solo se toman los campos esperados.
+        $this->userService->create($request->only(['name', 'email', 'password']));
+
+        return redirect()->route('users.index')->with('message', 'Usuario creado correctamente.');
     }
 
     /**
-     * Display the specified resource.
+     * Muestra la ficha de un usuario.
+     *
+     * @param  int  $id
+     * @return \Inertia\Response Página React `Usuarios/Detalle` con la prop `user`.
      */
-    public function show(string $id)
+    public function show(int $id)
     {
-        //
+        $user = $this->userService->find($id);
+        return Inertia::render('Usuarios/Detalle', compact('user'));
     }
 
     /**
-     * Show the form for editing the specified resource.
+     * Muestra el formulario de edición.
+     *
+     * @param  int  $id
+     * @return \Inertia\Response Página React `Usuarios/Formulario` con la prop `user`.
      */
-    public function edit(string $id)
+    public function edit(int $id)
     {
-        //
+        $user = $this->userService->find($id);
+        return Inertia::render('Usuarios/Formulario', compact('user'));
     }
 
     /**
-     * Update the specified resource in storage.
+     * Actualiza un usuario.
+     *
+     * @param  Request  $request  Pendiente: cambiar por un UpdateUserRequest con validación.
+     * @param  int  $id
+     * @return \Illuminate\Http\RedirectResponse Redirección a `users.index` con mensaje flash.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request, int $id)
     {
-        //
+        // TODO: validar con una FormRequest; mientras tanto solo se toman los campos esperados.
+        $this->userService->update($id, $request->only(['name', 'email', 'password']));
+
+        return redirect()->route('users.index')->with('message', 'Usuario actualizado exitosamente.');
     }
 
     /**
-     * Remove the specified resource from storage.
+     * Elimina un usuario.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\RedirectResponse Redirección a `users.index` con mensaje flash.
      */
-    public function destroy(string $id)
+    public function destroy(int $id)
     {
-        //
+        // Elimina el registro mediante el servicio (sus visitas caen en cascada, B6).
+        $this->userService->delete($id);
+
+        return redirect()->route('users.index')->with('message', 'Usuario eliminado exitosamente.');
     }
 }

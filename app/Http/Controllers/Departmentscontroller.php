@@ -28,14 +28,14 @@ class Departmentscontroller extends Controller
     }
 
     /**
-     * Lista los departamentos, 10 por página.
+     * Lista los departamentos, 32 por página.
      *
      * @return \Inertia\Response Página React `Departamentos/Indice` con la prop `departments`.
      */
     public function index()
     {
-        // Consulta directa al modelo (aún no pasa por el servicio), 10 por página.
-        $departments = departments::paginate(10);
+        // Consulta directa al modelo (aún no pasa por el servicio), 32 por página.
+        $departments = departments::paginate(32);
         // Responde con la página React indicada y le pasa los datos como props.
         return Inertia::render('Departamentos/Indice', compact('departments'));
     }
