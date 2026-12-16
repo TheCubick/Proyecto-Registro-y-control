@@ -17,6 +17,7 @@ class homecontroller extends Controller
      */
     public function __invoke()
     {
+        // Solo renderiza la página React de inicio; no consulta datos.
         return Inertia::render('Inicio/Indice');
     }
 }

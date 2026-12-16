@@ -13,6 +13,7 @@ return [
     |
     */
 
+    // Cola por defecto (QUEUE_CONNECTION).
     'default' => env('QUEUE_CONNECTION', 'database'),
 
     /*
@@ -29,6 +30,7 @@ return [
     |
     */
 
+    // Conexiones de cola: sync, database, redis, sqs...
     'connections' => [
 
         'sync' => [
@@ -102,6 +104,7 @@ return [
     |
     */
 
+    // Tabla para lotes de trabajos.
     'batching' => [
         'database' => env('DB_CONNECTION', 'sqlite'),
         'table' => 'job_batches',
@@ -120,6 +123,7 @@ return [
     |
     */
 
+    // Dónde se registran los trabajos que fallaron.
     'failed' => [
         'driver' => env('QUEUE_FAILED_DRIVER', 'database-uuids'),
         'database' => env('DB_CONNECTION', 'sqlite'),

@@ -34,6 +34,11 @@ tempCodeRunnerFile.*
 ## Claude Code: configuración y archivos temporales locales
 /.claude/settings.local.json
 /.claude/worktrees/
+/.claude/skills/
+
+## Skills de terceros instaladas con `npx skills add` (se reinstalan, no se versionan)
+/.agents/
+/skills-lock.json
 /.playwright-mcp/
 
 ## Playwright: capturas, reportes y navegadores descargados
@@ -63,6 +68,3 @@ yarn-error.log*
 ## Nmms claude no jajaj
 CLAUDE.md
 
-## Informe de servicio social (entregable personal, solo local)
-/servicio_social.md
-/seccion3_actividades.md

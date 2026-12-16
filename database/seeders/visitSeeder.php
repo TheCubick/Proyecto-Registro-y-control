@@ -16,9 +16,12 @@ class visitSeeder extends Seeder
      */
     public function run(): void
     {
+        // Operador creado en DatabaseSeeder; las visitas se asignan a él.
         $user = User::where('email', 'guardia@registro.test')->firstOrFail();
 
+        // Departamento destino (creado por departmentseeder).
         $department = departments::where('name', 'desarrollo')->firstOrFail();
+        // Nueva visita de ejemplo (visitante 1).
         $visits = new visits();
         $visits->visitor_id = 1;
         $visits->department_id = $department->id;
@@ -30,7 +33,9 @@ class visitSeeder extends Seeder
         $visits->status = 'dentro';
         $visits->save();
 
+        // Departamento destino (creado por departmentseeder).
         $department = departments::where('name', 'soporte técnico')->firstOrFail();
+        // Nueva visita de ejemplo (visitante 1).
         $visits = new visits();
         $visits->visitor_id = 1;
         $visits->department_id = $department->id;
@@ -42,7 +47,9 @@ class visitSeeder extends Seeder
         $visits->status = 'completado';
         $visits->save();
 
+        // Departamento destino (creado por departmentseeder).
         $department = departments::where('name', 'sistemas')->firstOrFail();
+        // Nueva visita de ejemplo (visitante 1).
         $visits = new visits();
         $visits->visitor_id = 1;
         $visits->department_id = $department->id;
@@ -54,7 +61,9 @@ class visitSeeder extends Seeder
         $visits->status = 'completado';
         $visits->save();
 
+        // Departamento destino (creado por departmentseeder).
         $department = departments::where('name', 'recursos humanos')->firstOrFail();
+        // Nueva visita de ejemplo (visitante 1).
         $visits = new visits();
         $visits->visitor_id = 1;
         $visits->department_id = $department->id;
@@ -66,7 +75,9 @@ class visitSeeder extends Seeder
         $visits->status = 'completado';
         $visits->save();
 
+        // Departamento destino (creado por departmentseeder).
         $department = departments::where('name', 'administración')->firstOrFail();
+        // Nueva visita de ejemplo (visitante 1).
         $visits = new visits();
         $visits->visitor_id = 1;
         $visits->department_id = $department->id;
@@ -78,7 +89,9 @@ class visitSeeder extends Seeder
         $visits->status = 'dentro';
         $visits->save();
 
+        // Departamento destino (creado por departmentseeder).
         $department = departments::where('name', 'arquitectura')->firstOrFail();
+        // Nueva visita de ejemplo (visitante 1).
         $visits = new visits();
         $visits->visitor_id = 1;
         $visits->department_id = $department->id;

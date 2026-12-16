@@ -13,6 +13,7 @@ return [
     |
     */
 
+    // Disco de archivos por defecto (FILESYSTEM_DISK).
     'default' => env('FILESYSTEM_DISK', 'local'),
 
     /*
@@ -28,6 +29,7 @@ return [
     |
     */
 
+    // Discos disponibles: local, public y s3 (el proyecto no sube archivos aún).
     'disks' => [
 
         'local' => [
@@ -73,6 +75,7 @@ return [
     |
     */
 
+    // Enlaces simbólicos que crea `php artisan storage:link`.
     'links' => [
         public_path('storage') => storage_path('app/public'),
     ],

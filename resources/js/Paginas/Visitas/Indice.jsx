@@ -36,23 +36,30 @@ const COLUMNS = [
 ];
 
 export default function Indice({ visits }) {
+    // Formulario sin campos: solo se usa su método `delete` y su estado `processing` para eliminar registros.
     const { delete: destroy, processing } = useForm();
+    // Registro seleccionado para eliminar; mientras no sea null se muestra el diálogo de confirmación.
     const [toDelete, setToDelete] = useState(null);
+    // El controlador envía un paginador (con `.data`); si llegara un arreglo simple se usa tal cual.
     const rows = visits.data ?? visits;
 
+    // Indicadores calculados solo con las filas de la página actual (no con el total de la base de datos).
     const inside = rows.filter(visit => visit.status === 'dentro').length;
     const finished = rows.filter(visit => visit.status === 'completado').length;
     const withoutBadge = rows.filter(visit => visit.status === 'dentro' && !visit.badge_number).length;
 
     /** Elimina la visita seleccionada en el diálogo de confirmación. */
     const confirmDelete = () => {
+        // Elimina el registro (DELETE), mantiene el scroll y cierra el diálogo al terminar.
         destroy(`/visitas/${toDelete.id}`, { preserveScroll: true, onFinish: () => setToDelete(null) });
     };
 
+    // Renderizado: encabezado, listado en tabla y diálogo de confirmación de borrado.
     return (
         <DisenoApp>
             <Head title="Visitas" />
             <div className="space-y-6">
+                {/* Encabezado: título del módulo y botón para crear. */}
                 <EncabezadoPagina
                     eyebrow="Control de acceso"
                     title="Visitas"
@@ -65,6 +72,7 @@ export default function Indice({ visits }) {
                     }
                 />
 
+                {/* Tarjetas de indicadores. */}
                 <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
                     <TarjetaEstadistica label="Visitas registradas" value={visits.total ?? rows.length} hint="Total histórico" icon={ClipboardList} tone="cobalt" />
                     <TarjetaEstadistica label="En edificio" value={inside} hint="En la página actual" icon={DoorOpen} tone="emerald" />
@@ -72,6 +80,7 @@ export default function Indice({ visits }) {
                     <TarjetaEstadistica label="Dentro sin gafete" value={withoutBadge} hint="Requieren atención" icon={TicketX} tone={withoutBadge ? 'amber' : 'slate'} />
                 </div>
 
+                {/* Tarjeta con el listado. */}
                 <Tarjeta className="overflow-hidden">
                     <EncabezadoTarjeta
                         title="Bitácora de visitas"
@@ -90,11 +99,13 @@ export default function Indice({ visits }) {
                             </>
                         }
                     />
+                    {/* Con registros: tabla y paginación. Sin registros: estado vacío con acción para crear. */}
                     {rows.length ? (
                         <>
                             <Tabla className="min-w-260">
                                 <EncabezadoTabla columns={COLUMNS} />
                                 <CuerpoTabla>
+                                    {/* Una fila por registro, con sus acciones. */}
                                     {rows.map(visit => (
                                         <FilaTabla key={visit.id} tone={visitStatus(visit.status).tone}>
                                             <Celda>
@@ -111,6 +122,7 @@ export default function Indice({ visits }) {
                                                 {visit.reason}
                                             </Celda>
                                             <Celda>
+                                                {/* Sin gafete se muestra una insignia ámbar de alerta. */}
                                                 {visit.badge_number ? (
                                                     <Insignia tone="cobalt" icon={Ticket} className="font-mono">
                                                         {visit.badge_number}
@@ -143,6 +155,7 @@ export default function Indice({ visits }) {
                                     ))}
                                 </CuerpoTabla>
                             </Tabla>
+                            {/* Navegación entre las páginas del listado. */}
                             <Paginacion paginator={visits} noun="visitas" />
                         </>
                     ) : (
@@ -160,6 +173,7 @@ export default function Indice({ visits }) {
                 </Tarjeta>
             </div>
 
+            {/* Confirmación antes de eliminar: se abre cuando `toDelete` tiene un registro. */}
             <DialogoConfirmacion
                 open={Boolean(toDelete)}
                 onClose={() => setToDelete(null)}

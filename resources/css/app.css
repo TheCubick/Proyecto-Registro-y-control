@@ -3,6 +3,9 @@
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 
+/* Modo oscuro por clase: la clase `dark` en <html> activa la variante `dark:` de Tailwind. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 /*
  * Cobalt Flow — tokens del sistema de diseño.
  * Cada token genera utilidades de Tailwind: --color-cobalt-600 → bg-cobalt-600,
@@ -27,6 +30,8 @@
     /* Superficies y texto */
     --color-canvas: #eaf0f9;
     --color-ink: #1e293b;
+    /* Fondo de tarjetas, tablas, modales y campos (blanco en claro, azul noche en oscuro) */
+    --color-surface: #ffffff;
 
     /* Elevación suave (sombras difusas en tono slate) */
     --shadow-card: 0 1px 2px rgb(30 41 59 / 0.04), 0 4px 12px -2px rgb(30 41 59 / 0.05);
@@ -45,3 +50,61 @@
     }
 }
 
+
+
+/*
+ * Modo oscuro.
+ * En lugar de añadir `dark:` a cada clase, se redefinen las variables de color que usan las
+ * utilidades de Tailwind: la escala `slate` se invierte (claro ↔ oscuro) y los tonos suaves
+ * (fondos 50/100 y textos 600/700) de cada color pasan a versiones oscuras o más brillantes.
+ */
+.dark {
+    color-scheme: dark;
+
+    --color-canvas: #0b1120;
+    --color-ink: #e6ebf5;
+    --color-surface: #131c31;
+
+    /* Escala slate invertida */
+    --color-slate-50: #0d1424;
+    --color-slate-100: #1a2338;
+    --color-slate-200: #263149;
+    --color-slate-300: #3a4760;
+    --color-slate-400: #64748b;
+    --color-slate-500: #94a3b8;
+    --color-slate-600: #b4bfd0;
+    --color-slate-700: #cbd5e1;
+    --color-slate-800: #e2e8f0;
+    --color-slate-900: #f1f5f9;
+
+    /* Cobalto: fondos suaves oscuros y textos más claros (el 600 sigue siendo el de los botones) */
+    --color-cobalt-50: #19223f;
+    --color-cobalt-100: #232f5c;
+    --color-cobalt-200: #2e3d7a;
+    --color-cobalt-600: #4a60dd;
+    --color-cobalt-700: #8fa1ee;
+
+    /* Brillo del fondo (esquina superior derecha): un azul noche suave en lugar del casi blanco */
+    --color-indigo-50: #18204a;
+
+    /* Estados y módulos: fondo translúcido oscuro y texto claro */
+    --color-emerald-50: #0f2a24;
+    --color-emerald-600: #34d399;
+    --color-emerald-700: #6ee7b7;
+    --color-rose-50: #2d1620;
+    --color-rose-200: #6b2a3f;
+    --color-rose-300: #9f3b57;
+    --color-rose-400: #fb7185;
+    --color-rose-600: #fb7185;
+    --color-rose-700: #fda4af;
+    --color-amber-50: #2c2112;
+    --color-amber-600: #fbbf24;
+    --color-amber-700: #fcd34d;
+    --color-violet-50: #221a3d;
+    --color-violet-600: #a78bfa;
+    --color-violet-700: #c4b5fd;
+    --color-sky-50: #10263a;
+    --color-sky-100: #153552;
+    --color-sky-600: #38bdf8;
+    --color-sky-700: #7dd3fc;
+}

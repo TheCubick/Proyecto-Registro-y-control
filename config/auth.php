@@ -15,6 +15,7 @@ return [
     |
     */
 
+    // Guard y broker de contraseñas por defecto (autenticación aún no implementada).
     'defaults' => [
         'guard' => env('AUTH_GUARD', 'web'),
         'passwords' => env('AUTH_PASSWORD_BROKER', 'users'),
@@ -37,6 +38,7 @@ return [
     |
     */
 
+    // Cómo se autentica a cada usuario: `web` usa sesión.
     'guards' => [
         'web' => [
             'driver' => 'session',
@@ -61,6 +63,7 @@ return [
     |
     */
 
+    // De dónde se leen los usuarios: modelo Eloquent App\Models\User.
     'providers' => [
         'users' => [
             'driver' => 'eloquent',
@@ -92,6 +95,7 @@ return [
     |
     */
 
+    // Restablecimiento de contraseñas: tabla de tokens y tiempos de expiración.
     'passwords' => [
         'users' => [
             'provider' => 'users',
@@ -112,6 +116,7 @@ return [
     |
     */
 
+    // Segundos antes de volver a pedir la contraseña en acciones sensibles.
     'password_timeout' => env('AUTH_PASSWORD_TIMEOUT', 10800),
 
 ];

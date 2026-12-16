@@ -18,6 +18,7 @@ class departmentsFactory extends Factory
      */
     public function definition(): array
     {
+        // Datos ficticios para pruebas y seeders.
         return [
             'name' => fake()->randomElement([
                 'Desarrollo',

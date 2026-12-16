@@ -14,6 +14,7 @@ import IconoCuadro from './IconoCuadro';
  * @param {import('react').ReactNode} [props.actions] Botones alineados a la derecha.
  */
 export default function EncabezadoPagina({ title, eyebrow, description, icon, tone = 'cobalt', actions }) {
+    // Icono del módulo, antetítulo, título y descripción a la izquierda; botones de acción a la derecha.
     return (
         <header className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
             <div className="flex items-start gap-4">

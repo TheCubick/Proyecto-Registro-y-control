@@ -28,6 +28,7 @@ use Illuminate\Notifications\Notifiable;
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
+    // HasFactory permite User::factory() en tests y seeders; Notifiable habilita notificaciones.
     use HasFactory, Notifiable;
 
     /**
@@ -37,6 +38,7 @@ class User extends Authenticatable
      */
     protected function casts(): array
     {
+        // 'password' => 'hashed' cifra la contraseña automáticamente al asignarla.
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',

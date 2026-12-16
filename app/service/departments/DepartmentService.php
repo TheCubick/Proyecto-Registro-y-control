@@ -20,6 +20,7 @@ class DepartmentService{
      */
     public function create(array $data):departments
     {
+        // Mass assignment: solo se guardan los campos de $fillable del modelo.
         return departments::create($data);
     }
 
@@ -32,6 +33,7 @@ class DepartmentService{
      * @throws \Illuminate\Database\Eloquent\ModelNotFoundException Si no existe (se traduce en HTTP 404).
      */
     public function find(int $id): departments{
+        // findOrFail lanza 404 si no existe.
         return departments::findorfail($id);
     }
 
@@ -44,6 +46,7 @@ class DepartmentService{
      */
     public function update(int $id, array $data): bool
     {
+        // UPDATE directo por id; true si afectó al menos una fila.
         return departments::where('id', $id)->update($data) > 0;
     }
 
@@ -55,6 +58,7 @@ class DepartmentService{
      */
     public function delete(int $id): bool
     {
+        // DELETE por id; true si se borró una fila.
         return departments::where('id', $id)->delete() > 0;
     }
 }

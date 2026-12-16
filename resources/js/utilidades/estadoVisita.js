@@ -16,6 +16,7 @@ import { CircleCheck, CircleX, DoorOpen } from 'lucide-react';
 
 /** @type {Record<string, VisitStatusMeta>} */
 export const VISIT_STATUSES = {
+    // Un estado por clave: etiqueta del listado, texto del selector, color semántico e icono.
     dentro: { label: 'En edificio', option: 'Dentro', tone: 'emerald', icon: DoorOpen },
     completado: { label: 'Salida registrada', option: 'Completado', tone: 'slate', icon: CircleCheck },
     cancelado: { label: 'Cancelada', option: 'Cancelado', tone: 'rose', icon: CircleX },
@@ -28,5 +29,6 @@ export const VISIT_STATUSES = {
  * @returns {VisitStatusMeta}
  */
 export function visitStatus(status) {
+    // Si el estado es desconocido o viene vacío se devuelve uno neutro, para no romper la pantalla.
     return VISIT_STATUSES[status] ?? { label: status ?? 'Sin estado', option: status, tone: 'slate', icon: CircleCheck };
 }

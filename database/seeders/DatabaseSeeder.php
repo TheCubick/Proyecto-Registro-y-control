@@ -16,6 +16,7 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        // Usuario operador de pruebas (no se duplica si ya existe); rol 'guardia', contraseña 'password' solo para desarrollo.
         User::firstOrCreate(
             ['email' => 'guardia@registro.test'],
             [
@@ -25,6 +26,7 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
+        // Ejecuta los demás seeders en orden: departamentos, visitantes y después visitas (dependen de los anteriores).
         $this -> call([
             departmentseeder::class,
             visitorSeeder::class,

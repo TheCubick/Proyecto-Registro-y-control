@@ -26,8 +26,10 @@ class visits extends Model
 {
     use HasFactory;
 
+    // Tabla de la base de datos que usa este modelo.
     protected $table = 'visits';
 
+    // Campos permitidos en asignación masiva (create/update con arrays).
     protected $fillable = [
         'visitor_id',
         'department_id',
@@ -46,6 +48,7 @@ class visits extends Model
      */
     protected function casts(): array
     {
+        // Convierte las columnas de fecha en objetos Carbon al leerlas.
         return [
             'entry_time' => 'datetime',
             'exit_time' => 'datetime',
@@ -59,6 +62,7 @@ class visits extends Model
      */
     public function visitor(): BelongsTo
     {
+        // Relación N:1: cada visita pertenece a un visitante (FK visitor_id).
         return $this->belongsTo(visitors::class);
     }
 
@@ -69,6 +73,7 @@ class visits extends Model
      */
     public function department(): BelongsTo
     {
+        // Relación N:1: cada visita pertenece a un departamento (FK department_id).
         return $this->belongsTo(departments::class);
     }
 
@@ -79,6 +84,7 @@ class visits extends Model
      */
     public function user(): BelongsTo
     {
+        // Relación N:1: cada visita la registró un usuario (FK user_id).
         return $this->belongsTo(User::class);
     }
 }

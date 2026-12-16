@@ -5,6 +5,7 @@ import Tarjeta from './Tarjeta';
 import IconoCuadro from './IconoCuadro';
 
 /** Barra de acento superior por tono. */
+// Degradado de la barra superior según el tono.
 const ACCENTS = {
     cobalt: 'from-cobalt-500 to-cobalt-300',
     emerald: 'from-emerald-500 to-emerald-300',
@@ -22,6 +23,7 @@ const ACCENTS = {
  * @param {keyof ACCENTS} [props.tone='cobalt'] Color semántico del indicador.
  */
 export default function TarjetaEstadistica({ label, value, hint, icon, tone = 'cobalt' }) {
+    // Indicador (KPI): barra de color, etiqueta, valor grande y pista; el icono va a la derecha.
     return (
         <Tarjeta interactive className="relative overflow-hidden p-5">
             <span className={`absolute inset-x-0 top-0 h-1 bg-linear-to-r ${ACCENTS[tone]}`} aria-hidden="true" />

@@ -4,6 +4,7 @@
  */
 
 /** Paleta de acentos por módulo o estado. Las clases deben ser literales para Tailwind. */
+// Color según el módulo o estado, y tamaño del mosaico (`SIZES`).
 const TONES = {
     cobalt: 'bg-cobalt-50 text-cobalt-600 ring-cobalt-600/10',
     violet: 'bg-violet-50 text-violet-600 ring-violet-600/10',
@@ -28,6 +29,7 @@ const SIZES = {
  * @param {string} [props.className]
  */
 export default function IconoCuadro({ icon: Icon, tone = 'cobalt', size = 'md', className = '' }) {
+    // Mosaico con el icono centrado; el color depende de `tone` y el tamaño de `size`.
     return (
         <span className={`inline-flex shrink-0 items-center justify-center ring-1 ring-inset ${TONES[tone]} ${SIZES[size]} ${className}`}>
             <Icon aria-hidden="true" strokeWidth={2} />

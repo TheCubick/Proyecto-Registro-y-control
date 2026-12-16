@@ -34,7 +34,9 @@ class Departmentscontroller extends Controller
      */
     public function index()
     {
+        // Consulta directa al modelo (aún no pasa por el servicio), 10 por página.
         $departments = departments::paginate(10);
+        // Responde con la página React indicada y le pasa los datos como props.
         return Inertia::render('Departamentos/Indice', compact('departments'));
     }
 
@@ -45,6 +47,7 @@ class Departmentscontroller extends Controller
      */
     public function create()
     {
+        // Responde con la página React indicada y le pasa los datos como props.
         return Inertia::render('Departamentos/Formulario');
     }
 
@@ -56,6 +59,7 @@ class Departmentscontroller extends Controller
      */
     public function store(StoreDepartmentRequest $request)
     {
+        // Los datos ya llegan validados por la FormRequest; el servicio los guarda.
         $this->departmentService->create($request->validated());
 
         return redirect()->route('departments.index')->with('message', 'Departamento creado correctamente.');
@@ -81,6 +85,7 @@ class Departmentscontroller extends Controller
     public function edit(int $id)
     {
         $department = $this->departmentService->find($id);
+        // Responde con la página React indicada y le pasa los datos como props.
         return Inertia::render('Departamentos/Formulario', compact('department'));
     }
 
@@ -93,6 +98,7 @@ class Departmentscontroller extends Controller
      */
     public function update(UpdateDepartmentRequest $request, int $id)
     {
+        // Actualiza el registro con los datos ya validados.
         $this->departmentService->update($id, $request->validated());
 
         return redirect()->route('departments.index')->with('message', 'Departamento actualizado exitosamente.');
@@ -106,6 +112,7 @@ class Departmentscontroller extends Controller
      */
     public function destroy(string $id)
     {
+        // Elimina el registro mediante el servicio (sus visitas caen en cascada).
         $this->departmentService->delete($id);
         return redirect()->route('departments.index')->with('message', 'Departamento eliminado exitosamente');
     }

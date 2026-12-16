@@ -23,6 +23,7 @@ class UpdateVisitRequest extends FormRequest
      */
     public function authorize(): bool
     {
+        // Sin autenticación por ahora: todos pueden enviar el formulario (pendiente RBAC).
         return true;
     }
 
@@ -33,13 +34,18 @@ class UpdateVisitRequest extends FormRequest
      */
     public function rules(): array
     {
+        // Reglas por campo; si alguna falla, Laravel redirige con los errores a `form.errors`.
         return [
+            // El visitante debe existir en la tabla visitors.
             'visitor_id' => ['required', 'integer', 'exists:visitors,id'],
+            // El departamento debe existir en la tabla departments.
             'department_id' => ['required', 'integer', 'exists:departments,id'],
+            // El usuario operador debe existir en la tabla users.
             'user_id' => ['required', 'integer', 'exists:users,id'],
             'reason' => ['required', 'string', 'max:255'],
             'badge_number' => ['nullable', 'string', 'max:255'],
             'entry_time' => ['required', 'date'],
+            // La salida es opcional, pero no puede ser anterior a la entrada.
             'exit_time' => ['nullable', 'date', 'after_or_equal:entry_time'],
             'status' => ['required', Rule::in(['dentro', 'completado', 'cancelado'])],
         ];
@@ -52,6 +58,7 @@ class UpdateVisitRequest extends FormRequest
      */
     public function messages(): array
     {
+        // Texto que ve el usuario cuando falla una regla concreta (campo.regla => mensaje).
         return [
             'visitor_id.exists' => 'El visitante seleccionado no existe.',
             'department_id.exists' => 'El departamento seleccionado no existe.',

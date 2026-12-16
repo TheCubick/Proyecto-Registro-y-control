@@ -21,8 +21,10 @@ class visitors extends Model
 {
     use HasFactory;
 
+    // Tabla de la base de datos que usa este modelo.
     protected $table = 'visitors';
 
+    // Campos permitidos en asignación masiva (create/update con arrays).
     protected $fillable = [
         'full_name',
         'identification_number',
@@ -36,6 +38,7 @@ class visitors extends Model
      */
     public function visits(): HasMany
     {
+        // Relación 1:N: un visitante puede tener muchas visitas.
         return $this->hasMany(visits::class);
     }
 
@@ -48,6 +51,7 @@ class visitors extends Model
      */
     protected function fullName(): Attribute
     {
+        // Mutador (set): guarda en minúsculas. Accesor (get): muestra en formato título.
         return Attribute::make(
             set: fn (string $value): string => strtolower($value),
             get: fn (string $value): string => ucwords($value),

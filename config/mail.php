@@ -14,6 +14,7 @@ return [
     |
     */
 
+    // Servicio de correo por defecto (MAIL_MAILER); sin uso por ahora.
     'default' => env('MAIL_MAILER', 'log'),
 
     /*
@@ -35,6 +36,7 @@ return [
     |
     */
 
+    // Servicios de envío: smtp, log, array, etc.
     'mailers' => [
 
         'smtp' => [
@@ -110,6 +112,7 @@ return [
     |
     */
 
+    // Remitente por defecto de los correos.
     'from' => [
         'address' => env('MAIL_FROM_ADDRESS', 'hello@example.com'),
         'name' => env('MAIL_FROM_NAME', env('APP_NAME', 'Laravel')),

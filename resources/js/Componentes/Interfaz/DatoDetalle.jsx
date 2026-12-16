@@ -10,6 +10,7 @@
  * @param {import('react').ReactNode} props.children Valor del dato.
  */
 export default function DatoDetalle({ icon: Icon, label, children }) {
+    // Par etiqueta/valor con icono opcional, pensado para usarse dentro de un <dl>.
     return (
         <div className="flex gap-3">
             {Icon && (

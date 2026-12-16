@@ -17,6 +17,7 @@ return [
     |
     */
 
+    // Conexión por defecto: pgsql (DB_CONNECTION).
     'default' => env('DB_CONNECTION', 'pgsql'),
 
     /*
@@ -30,6 +31,7 @@ return [
     |
     */
 
+    // Conexiones definidas; este proyecto usa PostgreSQL.
     'connections' => [
 
         'sqlite' => [
@@ -84,6 +86,7 @@ return [
             ]) : [],
         ],
 
+        // PostgreSQL: lee DB_URL (Render) o DB_HOST, DB_PORT, DB_DATABASE, DB_USERNAME y DB_PASSWORD.
         'pgsql' => [
             'driver' => 'pgsql',
             'url' => env('DB_URL'),
@@ -127,6 +130,7 @@ return [
     |
     */
 
+    // Tabla donde Laravel registra qué migraciones ya se ejecutaron.
     'migrations' => [
         'table' => 'migrations',
         'update_date_on_publish' => true,
@@ -143,6 +147,7 @@ return [
     |
     */
 
+    // Conexiones a Redis (sin uso por ahora).
     'redis' => [
 
         'client' => env('REDIS_CLIENT', 'phpredis'),

@@ -12,6 +12,7 @@ import { staggerContainer, staggerItem } from '../../utilidades/movimiento';
  * @param {string} [props.className] Clases para `<table>` (p. ej. un ancho mínimo).
  */
 export default function Tabla({ className = '', children }) {
+    // Contenedor con scroll vertical y horizontal para tablas largas.
     return (
         <div className="max-h-[70vh] overflow-auto">
             <table className={`w-full border-separate border-spacing-0 text-left text-sm ${className}`}>{children}</table>
@@ -33,6 +34,7 @@ export default function Tabla({ className = '', children }) {
  * @param {Column[]} props.columns Definición de columnas.
  */
 export function EncabezadoTabla({ columns }) {
+    // Encabezado fijo (sticky) con una celda por columna; icono y alineación son opcionales.
     return (
         <thead>
             <tr>
@@ -60,6 +62,7 @@ export function EncabezadoTabla({ columns }) {
  * @param {import('react').ReactNode} props.children Filas (`FilaTabla`).
  */
 export function CuerpoTabla({ children }) {
+    // Cuerpo animado: cada fila entra con un pequeño retraso respecto a la anterior.
     return (
         <m.tbody variants={staggerContainer(0.035)} initial="hidden" animate="show">
             {children}
@@ -71,10 +74,11 @@ export function CuerpoTabla({ children }) {
  * Tonos de fila. El acento lateral se dibuja en la primera celda porque
  * `box-shadow` sobre `<tr>` no es consistente entre navegadores.
  */
+// Color de fila según el estado de la visita (con una marca de color en el borde izquierdo).
 const ROW_TONES = {
-    default: 'bg-white hover:bg-cobalt-50/40',
+    default: 'bg-surface hover:bg-cobalt-50/40',
     emerald: 'bg-emerald-50/40 hover:bg-emerald-50/80 [&>td:first-child]:shadow-[inset_3px_0_0_var(--color-emerald-500)]',
-    slate: 'bg-white hover:bg-slate-50 [&>td:first-child]:shadow-[inset_3px_0_0_var(--color-slate-300)]',
+    slate: 'bg-surface hover:bg-slate-50 [&>td:first-child]:shadow-[inset_3px_0_0_var(--color-slate-300)]',
     rose: 'bg-rose-50/30 hover:bg-rose-50/70 [&>td:first-child]:shadow-[inset_3px_0_0_var(--color-rose-400)]',
 };
 
@@ -85,6 +89,7 @@ const ROW_TONES = {
  * @param {keyof ROW_TONES} [props.tone='default'] Tono de la fila.
  */
 export function FilaTabla({ tone = 'default', children }) {
+    // Fila con animación escalonada y color según `tone`.
     return (
         <m.tr variants={staggerItem} className={`transition-colors [&>td]:border-b [&>td]:border-slate-100 ${ROW_TONES[tone]}`}>
             {children}
@@ -100,6 +105,7 @@ export function FilaTabla({ tone = 'default', children }) {
  * @param {string} [props.className] Clases adicionales.
  */
 export function Celda({ align = 'left', className = '', children, ...props }) {
+    // Celda con relleno y alineación configurables.
     return (
         <td className={`px-5 py-3.5 align-middle ${align === 'right' ? 'text-right' : ''} ${className}`} {...props}>
             {children}

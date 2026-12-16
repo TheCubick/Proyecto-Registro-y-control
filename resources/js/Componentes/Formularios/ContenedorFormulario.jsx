@@ -19,12 +19,14 @@ import Boton, { EnlaceBoton } from '../Interfaz/Boton';
  * @param {import('react').ReactNode} props.children Contenido bajo el banner.
  */
 export function PanelFormulario({ title, subtitle, icon: Icon, maxWidth = 'max-w-xl', children }) {
+    // Tarjeta con banner cobalto (icono, título y subtítulo) y el contenido debajo.
     return (
         <m.section
             initial={{ opacity: 0, scale: 0.96, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0, transition: bouncySpring }}
-            className={`mx-auto w-full overflow-hidden rounded-[20px] border border-slate-200/80 bg-white shadow-xl shadow-ink/5 ${maxWidth}`}
+            className={`mx-auto w-full overflow-hidden rounded-[20px] border border-slate-200/80 bg-surface shadow-xl shadow-ink/5 ${maxWidth}`}
         >
+            {/* Banner superior con adornos de fondo, icono, título y subtítulo. */}
             <div className="relative overflow-hidden bg-cobalt-600 px-6 py-7 text-center text-white">
                 <div className="pointer-events-none absolute -right-10 -top-16 size-48 rounded-full bg-white/10 blur-2xl" aria-hidden="true" />
                 <div className="pointer-events-none absolute -bottom-20 -left-10 size-48 rounded-full bg-cobalt-400/40 blur-2xl" aria-hidden="true" />
@@ -36,7 +38,7 @@ export function PanelFormulario({ title, subtitle, icon: Icon, maxWidth = 'max-w
                     <Icon className="size-5" aria-hidden="true" />
                 </m.span>
                 <h1 className="relative text-[22px] font-bold tracking-tight">{title}</h1>
-                {subtitle && <p className="relative mt-1.5 text-[13px] text-cobalt-100">{subtitle}</p>}
+                {subtitle && <p className="relative mt-1.5 text-[13px] text-[#dbe4ff]">{subtitle}</p>}
             </div>
             {children}
         </m.section>
@@ -55,6 +57,7 @@ export function PanelFormulario({ title, subtitle, icon: Icon, maxWidth = 'max-w
  * @param {import('react').ReactNode} props.children Campos y acciones.
  */
 export default function ContenedorFormulario({ onSubmit, children, ...panel }) {
+    // Panel con un <form>; la función `onSubmit` la define cada página.
     return (
         <PanelFormulario {...panel}>
             <form onSubmit={onSubmit} className="space-y-6 p-6 sm:p-8">
@@ -73,6 +76,7 @@ export default function ContenedorFormulario({ onSubmit, children, ...panel }) {
  * @param {number} [props.step] Número de paso (muestra un indicador numérico).
  */
 export function SeccionFormulario({ title, icon: Icon, step, children }) {
+    // Grupo de campos con título; usa un número de paso o un icono como marca.
     return (
         <fieldset className="space-y-4">
             <legend className="mb-4 flex items-center gap-2.5 text-sm font-bold text-ink">
@@ -97,6 +101,7 @@ export function SeccionFormulario({ title, icon: Icon, step, children }) {
  * @param {boolean} props.editing Cambia el texto a "Actualizar" en modo edición.
  */
 export function AccionesFormulario({ cancelHref, processing, editing }) {
+    // Botón Cancelar (enlace) y botón Guardar/Actualizar, que se deshabilita y gira mientras se envía.
     return (
         <div className="flex flex-col-reverse gap-3 border-t border-slate-100 pt-5 sm:flex-row sm:justify-between">
             <EnlaceBoton href={cancelHref} variant="secondary" icon={ArrowLeft}>

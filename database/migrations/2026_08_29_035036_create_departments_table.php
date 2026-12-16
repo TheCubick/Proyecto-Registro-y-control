@@ -11,10 +11,12 @@ return new class extends Migration
      */
     public function up(): void
     {
+        // Crea la tabla al migrar.
         Schema::create('departments', function (Blueprint $table) {
             $table->id();
             $table->string('name');
             $table->string('building_floor');
+            // Columnas created_at y updated_at.
             $table->timestamps();
         });
     }
@@ -24,6 +26,7 @@ return new class extends Migration
      */
     public function down(): void
     {
+        // Revierte la migración (migrate:rollback).
         Schema::dropIfExists('departments');
     }
 };

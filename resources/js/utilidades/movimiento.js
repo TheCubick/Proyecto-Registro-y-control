@@ -29,6 +29,7 @@ export const pageVariants = {
  */
 export function staggerContainer(stagger = 0.04, delay = 0) {
     return {
+        // `staggerChildren` retrasa la animación de cada hijo respecto al anterior; `delayChildren` retrasa al primero.
         hidden: {},
         show: { transition: { staggerChildren: stagger, delayChildren: delay } },
     };

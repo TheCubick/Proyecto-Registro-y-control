@@ -19,6 +19,7 @@ class StoreDepartmentRequest extends FormRequest
      */
     public function authorize(): bool
     {
+        // Sin autenticación por ahora: todos pueden enviar el formulario (pendiente RBAC).
         return true;
     }
 
@@ -29,6 +30,7 @@ class StoreDepartmentRequest extends FormRequest
      */
     public function rules(): array
     {
+        // Reglas por campo; si alguna falla, Laravel redirige con los errores a `form.errors`.
         return [
             'name' => 'required|string|max:255|unique:departments,name',
             'building_floor' => 'required|string|max:255',
@@ -42,6 +44,7 @@ class StoreDepartmentRequest extends FormRequest
      */
     public function messages(): array
     {
+        // Texto que ve el usuario cuando falla una regla concreta (campo.regla => mensaje).
         return [
             'name.unique' => 'Este departamento ya existe.',
         ];

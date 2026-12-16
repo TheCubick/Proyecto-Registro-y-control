@@ -7,9 +7,12 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\VisitorController;
 use App\Http\Controllers\VisitController;
 
+// Inicio: controlador de acción única (__invoke).
 Route::get('/', homecontroller::class);
 
-                // DEPARTMENTOS
+// ---- DEPARTAMENTOS ----
+// Misma estructura en los 3 módulos: listado, crear, guardar, ver, editar, actualizar y eliminar.
+// URLs en español, nombres de ruta en inglés (`departments.index`) y `{id}` sin route-model binding.
 Route::get('/departamentos', [Departmentscontroller::class, 'index'])->name('departments.index');
 Route::get('/departamentos/crear', [Departmentscontroller::class, 'create'])->name('departments.create');
 Route::post('/departamentos', [Departmentscontroller::class, 'store'])->name('departments.store');
@@ -18,7 +21,8 @@ Route::get('/departamentos/{id}/editar', [Departmentscontroller::class, 'edit'])
 Route::put('/departamentos/{id}', [Departmentscontroller::class, 'update'])->name('departments.update');
 Route::delete('/departamentos/{id}', [Departmentscontroller::class, 'destroy'])->name('departments.destroy');
 
-                // VISITANTES
+
+// ---- VISITANTES ----
 Route::get('/visitantes', [VisitorController::class, 'index'])->name('visitors.index');
 Route::get('/visitantes/crear', [VisitorController::class, 'create'])->name('visitors.create');
 Route::post('/visitantes', [VisitorController::class, 'store'])->name('visitors.store');
@@ -27,7 +31,8 @@ Route::get('/visitantes/{id}/editar', [VisitorController::class, 'edit'])->name(
 Route::put('/visitantes/{id}', [VisitorController::class, 'update'])->name('visitors.update');
 Route::delete('/visitantes/{id}', [VisitorController::class, 'destroy'])->name('visitors.destroy');
 
-                // VISITAS
+
+// ---- VISITAS ----
 Route::get('/visitas', [VisitController::class, 'index'])->name('visits.index');
 Route::get('/visitas/crear', [VisitController::class, 'create'])->name('visits.create');
 Route::post('/visitas', [VisitController::class, 'store'])->name('visits.store');

@@ -15,15 +15,20 @@ import ContenedorFormulario, { AccionesFormulario } from '../../Componentes/Form
 import DisenoApp from '../../Disenos/DisenoApp';
 
 export default function Formulario({ department }) {
+    // Si el registro llega por props el formulario edita; si no, crea uno nuevo.
     const editing = Boolean(department);
+    // Estado del formulario: datos existentes (edición) o campos vacíos (alta).
     const form = useForm({ name: department?.name ?? '', building_floor: department?.building_floor ?? '' });
 
     /** @param {import('react').FormEvent} event */
     const submit = event => {
+        // Evita el envío nativo del navegador; Inertia manda la petición sin recargar la página.
         event.preventDefault();
+        // PUT para actualizar, POST para crear.
         editing ? form.put(`/departamentos/${department.id}`) : form.post('/departamentos');
     };
 
+    // Renderizado: un campo por dato; los errores del servidor se muestran bajo cada campo.
     return (
         <DisenoApp>
             <Head title={editing ? 'Editar departamento' : 'Nuevo departamento'} />
@@ -55,6 +60,7 @@ export default function Formulario({ department }) {
                         required
                     />
                 </CampoFormulario>
+                {/* Botones Cancelar y Guardar/Actualizar. */}
                 <AccionesFormulario cancelHref="/departamentos" processing={form.processing} editing={editing} />
             </ContenedorFormulario>
         </DisenoApp>

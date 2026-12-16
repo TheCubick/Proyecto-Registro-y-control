@@ -28,19 +28,25 @@ const COLUMNS = [
 ];
 
 export default function Indice({ visitors }) {
+    // Formulario sin campos: solo se usa su método `delete` y su estado `processing` para eliminar registros.
     const { delete: destroy, processing } = useForm();
+    // Registro seleccionado para eliminar; mientras no sea null se muestra el diálogo de confirmación.
     const [toDelete, setToDelete] = useState(null);
+    // El controlador envía un paginador (con `.data`); si llegara un arreglo simple se usa tal cual.
     const rows = visitors.data ?? visitors;
 
     /** Elimina al visitante seleccionado en el diálogo de confirmación. */
     const confirmDelete = () => {
+        // Elimina el registro (DELETE), mantiene el scroll y cierra el diálogo al terminar.
         destroy(`/visitantes/${toDelete.id}`, { preserveScroll: true, onFinish: () => setToDelete(null) });
     };
 
+    // Renderizado: encabezado, listado en tabla y diálogo de confirmación de borrado.
     return (
         <DisenoApp>
             <Head title="Visitantes" />
             <div className="space-y-6">
+                {/* Encabezado: título del módulo y botón para crear. */}
                 <EncabezadoPagina
                     eyebrow="Directorio operativo"
                     title="Visitantes"
@@ -54,17 +60,20 @@ export default function Indice({ visitors }) {
                     }
                 />
 
+                {/* Tarjeta con el listado. */}
                 <Tarjeta className="overflow-hidden">
                     <EncabezadoTarjeta
                         title="Listado registrado"
                         description="Ordenado del registro más reciente al más antiguo"
                         actions={<Insignia tone="sky">{visitors.total ?? rows.length} visitantes</Insignia>}
                     />
+                    {/* Con registros: tabla y paginación. Sin registros: estado vacío con acción para crear. */}
                     {rows.length ? (
                         <>
                             <Tabla className="min-w-190">
                                 <EncabezadoTabla columns={COLUMNS} />
                                 <CuerpoTabla>
+                                    {/* Una fila por registro, con sus acciones. */}
                                     {rows.map(visitor => (
                                         <FilaTabla key={visitor.id}>
                                             <Celda>
@@ -95,6 +104,7 @@ export default function Indice({ visitors }) {
                                     ))}
                                 </CuerpoTabla>
                             </Tabla>
+                            {/* Navegación entre las páginas del listado. */}
                             <Paginacion paginator={visitors} noun="visitantes" />
                         </>
                     ) : (
@@ -112,6 +122,7 @@ export default function Indice({ visitors }) {
                 </Tarjeta>
             </div>
 
+            {/* Confirmación antes de eliminar: se abre cuando `toDelete` tiene un registro. */}
             <DialogoConfirmacion
                 open={Boolean(toDelete)}
                 onClose={() => setToDelete(null)}

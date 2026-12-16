@@ -15,14 +15,17 @@ import { formatDateTime } from '../../utilidades/formato';
 import DisenoApp from '../../Disenos/DisenoApp';
 
 export default function Detalle({ visitor }) {
+    // Renderizado: ficha de solo lectura del visitante.
     return (
         <DisenoApp>
             <Head title={visitor.full_name} />
             <div className="mx-auto max-w-3xl space-y-6">
+                {/* Regreso al listado. */}
                 <EnlaceBoton href="/visitantes" variant="ghost" size="sm" icon={ArrowLeft}>
                     Volver a visitantes
                 </EnlaceBoton>
 
+                {/* Ficha: banner, avatar con nombre, botón Editar y datos. */}
                 <Tarjeta className="overflow-hidden">
                     <div className="h-20 bg-linear-to-r from-cobalt-600 to-sky-500" aria-hidden="true" />
                     <div className="px-6 pb-6">
@@ -39,6 +42,7 @@ export default function Detalle({ visitor }) {
                             </EnlaceBoton>
                         </div>
 
+                        {/* Datos del visitante; «No registrado» si no tiene teléfono. */}
                         <dl className="mt-8 grid gap-6 border-t border-slate-100 pt-6 sm:grid-cols-2">
                             <DatoDetalle icon={IdCard} label="Identificación">
                                 <span className="font-mono">{visitor.identification_number}</span>

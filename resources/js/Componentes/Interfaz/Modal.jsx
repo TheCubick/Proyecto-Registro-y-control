@@ -23,30 +23,39 @@ import Boton from './Boton';
  * @param {import('react').ReactNode} props.children Contenido.
  */
 export default function Modal({ open, onClose, labelledBy, maxWidth = 'max-w-md', children }) {
+    // Referencia al panel del modal para poder enfocar su primer control.
     const panel = useRef(null);
 
+    // Mientras el modal está abierto: Esc lo cierra, se bloquea el scroll de la página y se enfoca el primer control.
     useEffect(() => {
+        // Cerrado: no hay nada que configurar.
         if (!open) {
             return undefined;
         }
 
+        // Cierra el modal al presionar Escape.
         const onKey = event => event.key === 'Escape' && onClose();
+        // Guarda el estado previo del scroll para restaurarlo al cerrar.
         const overflow = document.body.style.overflow;
 
         document.body.style.overflow = 'hidden';
         document.addEventListener('keydown', onKey);
         panel.current?.querySelector('button, [href], input, select, textarea')?.focus();
 
+        // Limpieza: restaura el scroll y quita el listener de teclado.
         return () => {
             document.body.style.overflow = overflow;
             document.removeEventListener('keydown', onKey);
         };
     }, [open, onClose]);
 
+    // Se dibuja en `document.body` (portal) para quedar por encima del resto de la interfaz.
     return createPortal(
         <AnimatePresence>
+            {/* Solo se renderiza mientras está abierto; AnimatePresence permite animar también la salida. */}
             {open && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+                    {/* Fondo oscuro: al hacer clic se cierra el modal. */}
                     <m.div
                         className="absolute inset-0 bg-ink/40 backdrop-blur-sm"
                         initial={{ opacity: 0 }}
@@ -56,12 +65,13 @@ export default function Modal({ open, onClose, labelledBy, maxWidth = 'max-w-md'
                         onClick={onClose}
                         aria-hidden="true"
                     />
+                    {/* Panel del diálogo (accesible: role="dialog" y aria-modal). */}
                     <m.div
                         ref={panel}
                         role="dialog"
                         aria-modal="true"
                         aria-labelledby={labelledBy}
-                        className={`relative w-full overflow-hidden rounded-[20px] border border-slate-200/80 bg-white shadow-2xl shadow-ink/20 ${maxWidth}`}
+                        className={`relative w-full overflow-hidden rounded-[20px] border border-slate-200/80 bg-surface shadow-2xl shadow-ink/20 ${maxWidth}`}
                         initial={{ opacity: 0, scale: 0.92, y: 24 }}
                         animate={{ opacity: 1, scale: 1, y: 0, transition: bouncySpring }}
                         exit={{ opacity: 0, scale: 0.96, y: 12, transition: { duration: 0.15 } }}
@@ -88,6 +98,7 @@ export default function Modal({ open, onClose, labelledBy, maxWidth = 'max-w-md'
  * @param {boolean} [props.processing=false] Deshabilita los botones mientras se procesa.
  */
 export function DialogoConfirmacion({ open, onClose, onConfirm, title, description, confirmLabel = 'Eliminar', processing = false }) {
+    // Id único para enlazar el título con el diálogo (accesibilidad).
     const titleId = useId();
 
     // Conserva el último contenido para que no desaparezca durante la animación de salida.
@@ -96,6 +107,7 @@ export function DialogoConfirmacion({ open, onClose, onConfirm, title, descripti
         content.current = { title, description };
     }
 
+    // Estructura: icono de alerta y texto arriba; botones Cancelar y Confirmar abajo. Mientras `processing` no se puede cerrar.
     return (
         <Modal open={open} onClose={processing ? () => {} : onClose} labelledBy={titleId}>
             <div className="flex gap-4 p-6">

@@ -27,19 +27,25 @@ const COLUMNS = [
 ];
 
 export default function Indice({ departments }) {
+    // Formulario sin campos: solo se usa su método `delete` y su estado `processing` para eliminar registros.
     const { delete: destroy, processing } = useForm();
+    // Registro seleccionado para eliminar; mientras no sea null se muestra el diálogo de confirmación.
     const [toDelete, setToDelete] = useState(null);
+    // El controlador envía un paginador (con `.data`); si llegara un arreglo simple se usa tal cual.
     const rows = departments.data ?? departments;
 
     /** Elimina el departamento seleccionado en el diálogo de confirmación. */
     const confirmDelete = () => {
+        // Elimina el registro (DELETE), mantiene el scroll y cierra el diálogo al terminar.
         destroy(`/departamentos/${toDelete.id}`, { preserveScroll: true, onFinish: () => setToDelete(null) });
     };
 
+    // Renderizado: encabezado, listado en tabla y diálogo de confirmación de borrado.
     return (
         <DisenoApp>
             <Head title="Departamentos" />
             <div className="space-y-6">
+                {/* Encabezado: título del módulo y botón para crear. */}
                 <EncabezadoPagina
                     eyebrow="Directorio operativo"
                     title="Departamentos"
@@ -53,17 +59,20 @@ export default function Indice({ departments }) {
                     }
                 />
 
+                {/* Tarjeta con el listado. */}
                 <Tarjeta className="overflow-hidden">
                     <EncabezadoTarjeta
                         title="Listado registrado"
                         description="Áreas disponibles como destino de las visitas"
                         actions={<Insignia tone="violet">{departments.total ?? rows.length} departamentos</Insignia>}
                     />
+                    {/* Con registros: tabla y paginación. Sin registros: estado vacío con acción para crear. */}
                     {rows.length ? (
                         <>
                             <Tabla className="min-w-160">
                                 <EncabezadoTabla columns={COLUMNS} />
                                 <CuerpoTabla>
+                                    {/* Una fila por registro, con sus acciones. */}
                                     {rows.map(department => (
                                         <FilaTabla key={department.id}>
                                             <Celda>
@@ -88,6 +97,7 @@ export default function Indice({ departments }) {
                                     ))}
                                 </CuerpoTabla>
                             </Tabla>
+                            {/* Navegación entre las páginas del listado. */}
                             <Paginacion paginator={departments} noun="departamentos" />
                         </>
                     ) : (
@@ -105,6 +115,7 @@ export default function Indice({ departments }) {
                 </Tarjeta>
             </div>
 
+            {/* Confirmación antes de eliminar: se abre cuando `toDelete` tiene un registro. */}
             <DialogoConfirmacion
                 open={Boolean(toDelete)}
                 onClose={() => setToDelete(null)}

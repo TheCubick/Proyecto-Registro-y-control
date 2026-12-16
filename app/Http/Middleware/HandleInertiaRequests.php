@@ -36,7 +36,9 @@ class HandleInertiaRequests extends Middleware
     public function share(Request $request): array
     {
         return [
+            // Conserva los datos compartidos por defecto de Inertia.
             ...parent::share($request),
+            // Datos compartidos con todas las páginas: el mensaje flash de la sesión, que AvisosFlash muestra.
             'flash' => [
                 'message' => fn () => $request->session()->get('message'),
             ],

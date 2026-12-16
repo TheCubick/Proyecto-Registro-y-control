@@ -23,6 +23,7 @@ class UpdateVisitorRequest extends FormRequest
      */
     public function authorize(): bool
     {
+        // Sin autenticación por ahora: todos pueden enviar el formulario (pendiente RBAC).
         return true;
     }
 
@@ -33,14 +34,18 @@ class UpdateVisitorRequest extends FormRequest
      */
     public function rules(): array
     {
+        // Reglas por campo; si alguna falla, Laravel redirige con los errores a `form.errors`.
         return [
+            // Nombre completo obligatorio.
             'full_name' => ['required', 'string', 'max:255'],
             'identification_number' => [
                 'required',
                 'string',
                 'max:255',
+                // Identificación única; en edición se ignora el propio registro (ID de la ruta).
                 Rule::unique('visitors', 'identification_number')->ignore($this->route('id')),
             ],
+            // Teléfono opcional.
             'phone' => ['nullable', 'string', 'max:30'],
         ];
     }
@@ -52,6 +57,7 @@ class UpdateVisitorRequest extends FormRequest
      */
     public function messages(): array
     {
+        // Texto que ve el usuario cuando falla una regla concreta (campo.regla => mensaje).
         return [
             'identification_number.unique' => 'Este numero de identificacion ya existe.',
         ];

@@ -65,9 +65,11 @@ function firstStepWithError(errors) {
  * @param {Object[]} props.users Usuarios que pueden figurar como responsables.
  */
 export default function AsistenteVisita({ visitors, departments, users }) {
+    // Estado del asistente: paso actual, dirección de la animación (1 adelante, -1 atrás) y errores de validación locales.
     const [step, setStep] = useState(0);
     const [direction, setDirection] = useState(1);
     const [localErrors, setLocalErrors] = useState({});
+    // Datos que se enviarán a POST /visitas; la hora de entrada inicia con la hora actual.
     const form = useForm({
         visitor_id: '',
         department_id: '',
@@ -79,8 +81,10 @@ export default function AsistenteVisita({ visitors, departments, users }) {
         status: 'dentro',
     });
 
+    // Índice del último paso y ayuda para mostrar errores (locales o devueltos por el servidor).
     const last = STEPS.length - 1;
     const errorFor = name => localErrors[name] ?? form.errors[name];
+    // Pasos que tienen algún error, para marcarlos en rojo en el indicador.
     const stepsWithErrors = STEPS.map((s, i) => (s.fields.some(field => errorFor(field)) ? i : -1)).filter(i => i >= 0);
 
     /**
@@ -101,7 +105,9 @@ export default function AsistenteVisita({ visitors, departments, users }) {
      * @returns {boolean} true si se puede avanzar.
      */
     const validateStep = () => {
+        // Campos obligatorios del paso actual que siguen vacíos.
         const missing = STEPS[step].fields.filter(field => REQUIRED.includes(field) && !String(form.data[field]).trim());
+        // Marca cada campo vacío con un mensaje de error.
         setLocalErrors(Object.fromEntries(missing.map(field => [field, 'Este campo es obligatorio.'])));
         return missing.length === 0;
     };
@@ -112,6 +118,7 @@ export default function AsistenteVisita({ visitors, departments, users }) {
         setStep(target);
     };
 
+    // Avanzar valida el paso actual; retroceder no valida.
     const next = () => validateStep() && goTo(Math.min(step + 1, last));
     const back = () => goTo(Math.max(step - 1, 0));
 
@@ -119,16 +126,19 @@ export default function AsistenteVisita({ visitors, departments, users }) {
     const submit = event => {
         event.preventDefault();
 
+        // En los primeros pasos, Enter avanza en lugar de enviar el formulario.
         if (step < last) {
             next();
             return;
         }
 
+        // Último paso: envía el registro al servidor. Si hay errores de validación, regresa al primer paso afectado.
         form.post('/visitas', {
             onError: errors => goTo(firstStepWithError(errors)),
         });
     };
 
+    // Busca el registro elegido en cada catálogo para mostrarlo en la confirmación.
     const find = (list, id) => list.find(item => String(item.id) === String(id));
     const visitor = find(visitors, form.data.visitor_id);
     const department = find(departments, form.data.department_id);
@@ -156,14 +166,19 @@ export default function AsistenteVisita({ visitors, departments, users }) {
         </CampoFormulario>
     );
 
+    // Renderizado: indicador de pasos, contenido animado del paso actual y botones de navegación.
     return (
         <PanelFormulario title="Registrar visita" subtitle="Completa el registro en cuatro pasos." icon={ClipboardList} maxWidth="max-w-2xl">
+            {/* Indicador de progreso (pasos completados, activo y con error). */}
             <IndicadorPasos steps={STEPS} current={step} withErrors={stepsWithErrors} />
 
+            {/* `noValidate`: la validación la hace el propio asistente en lugar del navegador. */}
             <form onSubmit={submit} noValidate className="p-6 pt-4 sm:p-8 sm:pt-4">
                 <div className="relative min-h-[260px] overflow-hidden px-1 py-1">
+                    {/* Transición entre pasos: sale el actual y entra el siguiente según la dirección. */}
                     <AnimatePresence mode="wait" initial={false} custom={direction}>
                         <m.div key={step} custom={direction} variants={SLIDE} initial="enter" animate="center" exit="exit" className="space-y-5">
+                            {/* Paso 1: elegir al visitante del catálogo (o ir a registrarlo). */}
                             {step === 0 && (
                                 <>
                                     <StepTitle title="¿Quién nos visita?" text="Selecciona a la persona registrada en el catálogo de visitantes." />
@@ -180,6 +195,7 @@ export default function AsistenteVisita({ visitors, departments, users }) {
                                 </>
                             )}
 
+                            {/* Paso 2: departamento destino, motivo y usuario responsable. */}
                             {step === 1 && (
                                 <>
                                     <StepTitle title="¿A dónde se dirige?" text="Indica el área destino, el motivo y quién registra el acceso." />
@@ -198,6 +214,7 @@ export default function AsistenteVisita({ visitors, departments, users }) {
                                 </>
                             )}
 
+                            {/* Paso 3: número de gafete (opcional) y hora de entrada. */}
                             {step === 2 && (
                                 <>
                                     <StepTitle title="Gafete y hora de entrada" text="Registra el gafete entregado. La hora de entrada se llenó con la hora actual." />
@@ -217,11 +234,12 @@ export default function AsistenteVisita({ visitors, departments, users }) {
                                 </>
                             )}
 
+                            {/* Paso 4: resumen para confirmar antes de registrar. */}
                             {step === 3 && (
                                 <>
                                     <StepTitle title="Confirma el registro" text="Revisa los datos antes de registrar la entrada." />
                                     <div className="overflow-hidden rounded-2xl border border-slate-200">
-                                        <div className="flex items-center gap-3 bg-linear-to-r from-cobalt-50 to-white px-5 py-4">
+                                        <div className="flex items-center gap-3 bg-linear-to-r from-cobalt-50 to-surface px-5 py-4">
                                             <Avatar name={visitor?.full_name} />
                                             <div className="min-w-0">
                                                 <p className="font-bold text-ink">{visitor?.full_name}</p>
@@ -250,6 +268,7 @@ export default function AsistenteVisita({ visitors, departments, users }) {
                 </div>
 
                 <div className="mt-6 flex flex-col-reverse gap-3 border-t border-slate-100 pt-5 sm:flex-row sm:items-center sm:justify-between">
+                    {/* Botón izquierdo: «Cancelar» en el primer paso, «Anterior» en los demás. */}
                     {step === 0 ? (
                         <EnlaceBoton href="/visitas" variant="secondary" icon={X}>
                             Cancelar
@@ -262,6 +281,7 @@ export default function AsistenteVisita({ visitors, departments, users }) {
                     <span className="hidden text-xs font-medium text-slate-500 sm:block">
                         Paso {step + 1} de {STEPS.length}
                     </span>
+                    {/* Botón derecho: «Siguiente» en los primeros pasos y «Registrar visita» en el último. */}
                     {step < last ? (
                         <Boton type="submit" iconRight={ArrowRight}>
                             Siguiente

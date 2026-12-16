@@ -23,6 +23,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        // Solo en producción (Render): evita contenido mixto http/https.
         if ($this->app->environment('production')) {
             URL::forceScheme('https');
         }

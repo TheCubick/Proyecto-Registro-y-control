@@ -40,7 +40,7 @@ Flujo: `routes/web.php` → Controlador → Servicio → Modelo Eloquent, y el c
   | --- | --- |
   | `Paginas/<Modulo>/` | Una carpeta por módulo (`Departamentos`, `Visitantes`, `Visitas`, `Inicio`). Nombres fijos: `Indice` (listado), `Formulario` (alta y edición), `Detalle` (ficha) |
   | `Disenos/` | Plantilla general: `DisenoApp` (barra lateral, navegación) |
-  | `Componentes/Interfaz/` | Piezas básicas: `Boton` (`EnlaceBoton`), `Tarjeta` (`EncabezadoTarjeta`), `Tabla` (`EncabezadoTabla`, `CuerpoTabla`, `FilaTabla`, `Celda`), `Insignia` (`InsigniaEstado`), `Modal` (`DialogoConfirmacion`), `Paginacion`, `EncabezadoPagina`, `EstadoVacio`, `TarjetaEstadistica`, `DatoDetalle`, `IconoCuadro`, `Avatar` |
+  | `Componentes/Interfaz/` | Piezas básicas: `Boton` (`EnlaceBoton`), `Tarjeta` (`EncabezadoTarjeta`), `Tabla` (`EncabezadoTabla`, `CuerpoTabla`, `FilaTabla`, `Celda`), `Insignia` (`InsigniaEstado`), `Modal` (`DialogoConfirmacion`), `Paginacion`, `InterruptorTema`, `EncabezadoPagina`, `EstadoVacio`, `TarjetaEstadistica`, `DatoDetalle`, `IconoCuadro`, `Avatar` |
   | `Componentes/Formularios/` | `CampoFormulario` (`CampoTexto`, `CampoSeleccion`), `ContenedorFormulario` (`PanelFormulario`, `SeccionFormulario`, `AccionesFormulario`), `IndicadorPasos` |
   | `Componentes/Retroalimentacion/` | `AvisosFlash` |
   | `Componentes/Visitas/` | Componentes propios de un módulo: `AsistenteVisita` |
@@ -48,6 +48,19 @@ Flujo: `routes/web.php` → Controlador → Servicio → Modelo Eloquent, y el c
 
   Al crear algo nuevo: página → `Paginas/<Modulo>/`; pieza reutilizable → `Componentes/Interfaz`; formulario → `Componentes/Formularios`; componente de un solo módulo → `Componentes/<Modulo>/`. Los nombres de props, variables y funciones de `utilidades/` siguen en inglés.
 - Producción: `Dockerfile` multi-etapa (al arrancar corre `migrate --force`, sin seeders). `bootstrap/app.php` confía en el proxy de Render (`trustProxies`) y `AppServiceProvider` fuerza https en producción; sin eso los assets salen por http y la pantalla queda en blanco.
+
+## Modo oscuro
+
+Sin librerías: la clase `dark` en `<html>` (la pone `InterruptorTema`, se guarda en `localStorage` como `tema`, y un script de `app.blade.php` la aplica antes de pintar). En `resources/css/app.css` el bloque `.dark` redefine las variables de color (escala `slate` invertida, tonos suaves de cada color, `--color-surface`), así que las clases existentes no llevan `dark:`. Para fondos de tarjetas, tablas y campos usar `bg-surface` (no `bg-white`); `text-white` sigue siendo blanco fijo para botones de color.
+
+## Comentarios en el código
+
+Todo el código propio tiene comentarios breves en español encima de cada bloque lógico (estados, efectos, envíos al servidor, validaciones, renderizado). Al tocar o crear archivos, mantener ese estilo y no cambiar nombres ni lógica solo para comentar.
+
+- **Frontend (`resources/js/`)**: `// ...` en JS y `{/* ... */}` dentro del JSX. Además cada componente conserva su JSDoc.
+- **Backend (`app/`, `routes/`, `bootstrap/`, `database/`, `tests/`, `config/`)**: `// ...` dentro de los métodos, sobre llamadas al servicio, reglas de validación, relaciones, migraciones, seeders, factories y claves de configuración; los docblocks de clases y métodos ya existían.
+- **`.env` y `.env.example`**: encabezados `# --- Sección ---` sobre cada grupo de variables, sin tocar valores.
+- **JSON** (`composer.json`, `package.json`): no admiten comentarios; no se comentan.
 
 ## Convenciones y rarezas (no "arreglar" sin pedirlo)
 

@@ -14,15 +14,20 @@ import ContenedorFormulario, { AccionesFormulario } from '../../Componentes/Form
 import DisenoApp from '../../Disenos/DisenoApp';
 
 export default function Formulario({ visitor }) {
+    // Si el registro llega por props el formulario edita; si no, crea uno nuevo.
     const editing = Boolean(visitor);
+    // Estado del formulario: datos existentes (edición) o campos vacíos (alta).
     const form = useForm({ full_name: visitor?.full_name ?? '', identification_number: visitor?.identification_number ?? '', phone: visitor?.phone ?? '' });
 
     /** @param {import('react').FormEvent} event */
     const submit = event => {
+        // Evita el envío nativo del navegador; Inertia manda la petición sin recargar la página.
         event.preventDefault();
+        // PUT para actualizar, POST para crear.
         editing ? form.put(`/visitantes/${visitor.id}`) : form.post('/visitantes');
     };
 
+    // Renderizado: un campo por dato; los errores del servidor se muestran bajo cada campo.
     return (
         <DisenoApp>
             <Head title={editing ? 'Editar visitante' : 'Nuevo visitante'} />
@@ -67,6 +72,7 @@ export default function Formulario({ visitor }) {
                         autoComplete="tel"
                     />
                 </CampoFormulario>
+                {/* Botones Cancelar y Guardar/Actualizar. */}
                 <AccionesFormulario cancelHref="/visitantes" processing={form.processing} editing={editing} />
             </ContenedorFormulario>
         </DisenoApp>

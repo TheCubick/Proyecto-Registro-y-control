@@ -14,6 +14,7 @@ return [
     |
     */
 
+    // Credenciales de servicios externos (sin uso por ahora).
     'postmark' => [
         'key' => env('POSTMARK_API_KEY'),
     ],

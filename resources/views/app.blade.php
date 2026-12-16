@@ -10,6 +10,14 @@
         @viteReactRefresh
         @vite(['resources/css/app.css', 'resources/js/app.jsx'])
     @endunless
+    {{-- Aplica el tema guardado (o el del sistema) antes de pintar, para evitar el parpadeo blanco. --}}
+    <script>
+        (function () {
+            var guardado = localStorage.getItem('tema');
+            var oscuro = guardado ? guardado === 'oscuro' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+            document.documentElement.classList.toggle('dark', oscuro);
+        })();
+    </script>
     @inertiaHead
 </head>
 <body class="bg-canvas text-ink antialiased">

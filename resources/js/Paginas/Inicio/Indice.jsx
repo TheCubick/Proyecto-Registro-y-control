@@ -15,6 +15,7 @@ import IconoCuadro from '../../Componentes/Interfaz/IconoCuadro';
 import { cardHover, staggerContainer, staggerItem } from '../../utilidades/movimiento';
 import DisenoApp from '../../Disenos/DisenoApp';
 
+// Enlace de Inertia con animación, usado en las tarjetas de módulo.
 const MotionLink = m.create(Link);
 
 const MODULES = [
@@ -53,17 +54,19 @@ const ROLES = [
 ];
 
 export default function Indice() {
+    // Página estática: no recibe datos del servidor; todo su contenido está definido arriba en este archivo.
     return (
         <DisenoApp>
             <Head title="Inicio" />
             <div className="space-y-8">
+                {/* Banner principal con accesos rápidos. */}
                 <m.section variants={staggerItem} className="relative overflow-hidden rounded-[20px] bg-linear-to-br from-cobalt-600 via-indigo-600 to-blue-700 px-6 py-8 text-white shadow-lg shadow-indigo-500/20 ring-1 ring-inset ring-white/10 sm:px-10 sm:py-10">
                     <div className="pointer-events-none absolute -right-16 -top-24 size-72 rounded-full bg-white/10 blur-3xl" aria-hidden="true" />
                     <div className="pointer-events-none absolute -bottom-28 right-1/3 size-72 rounded-full bg-sky-400/30 blur-3xl" aria-hidden="true" />
                     <div className="relative max-w-2xl">
-                        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-cobalt-100">Sistema de Registro y Control de Accesos</p>
+                        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#dbe4ff]">Sistema de Registro y Control de Accesos</p>
                         <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">Panel principal</h1>
-                        <p className="mt-3 text-sm leading-6 text-cobalt-100 sm:text-base">
+                        <p className="mt-3 text-sm leading-6 text-[#dbe4ff] sm:text-base">
                             Administra departamentos, visitantes y visitas desde un solo lugar, con trazabilidad de cada ingreso al edificio.
                         </p>
                         <div className="mt-6 flex flex-wrap gap-3">
@@ -77,16 +80,18 @@ export default function Indice() {
                     </div>
                 </m.section>
 
+                {/* Módulos disponibles: una tarjeta por módulo que enlaza a su sección. */}
                 <section>
                     <h2 className="mb-4 text-sm font-semibold uppercase tracking-[0.12em] text-slate-600">Módulos</h2>
                     <m.div variants={staggerContainer(0.08)} className="grid gap-4 md:grid-cols-3">
+                        {/* Una tarjeta por módulo. */}
                         {MODULES.map(module => (
                             <MotionLink
                                 key={module.href}
                                 href={module.href}
                                 variants={staggerItem}
                                 {...cardHover}
-                                className="group flex flex-col rounded-2xl border border-slate-200/50 bg-white p-6 shadow-sm transition-[border-color,box-shadow] duration-200 hover:border-cobalt-200 hover:shadow-md hover:shadow-slate-900/10 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-cobalt-600/20"
+                                className="group flex flex-col rounded-2xl border border-slate-200/50 bg-surface p-6 shadow-sm transition-[border-color,box-shadow] duration-200 hover:border-cobalt-200 hover:shadow-md hover:shadow-slate-900/10 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-cobalt-600/20"
                             >
                                 <IconoCuadro icon={module.icon} tone={module.tone} />
                                 <h3 className="mt-4 text-base font-bold text-ink">{module.title}</h3>
@@ -100,6 +105,7 @@ export default function Indice() {
                     </m.div>
                 </section>
 
+                {/* Información complementaria: módulos futuros y roles del sistema. */}
                 <div className="grid gap-4 lg:grid-cols-5">
                     <Tarjeta className="p-6 lg:col-span-3">
                         <div className="flex items-center justify-between gap-3">
@@ -109,6 +115,7 @@ export default function Indice() {
                             </Insignia>
                         </div>
                         <ul className="mt-5 space-y-4">
+                            {/* Lista de módulos que aún no existen. */}
                             {UPCOMING.map(item => (
                                 <li key={item.title} className="flex gap-4">
                                     <IconoCuadro icon={item.icon} tone={item.tone} size="sm" />
@@ -124,6 +131,7 @@ export default function Indice() {
                     <Tarjeta className="p-6 lg:col-span-2">
                         <h2 className="font-bold text-ink">Roles del sistema</h2>
                         <ul className="mt-5 space-y-4">
+                            {/* Lista de roles previstos. */}
                             {ROLES.map(({ title, text, icon: Icon }) => (
                                 <li key={title} className="flex gap-3">
                                     <Icon className="mt-0.5 size-5 shrink-0 text-cobalt-600" aria-hidden="true" />

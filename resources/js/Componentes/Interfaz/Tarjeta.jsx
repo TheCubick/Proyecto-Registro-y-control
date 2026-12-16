@@ -14,11 +14,12 @@ import IconoCuadro from './IconoCuadro';
  * @param {import('react').ReactNode} props.children
  */
 export default function Tarjeta({ interactive = false, className = '', children }) {
+    // Contenedor blanco con borde; si es `interactive` sube al pasar el cursor.
     return (
         <m.div
             variants={staggerItem}
             {...(interactive ? cardHover : {})}
-            className={`rounded-2xl border border-slate-200/50 bg-white shadow-sm ${interactive ? 'transition-shadow duration-200 hover:shadow-md hover:shadow-slate-900/10' : ''} ${className}`}
+            className={`rounded-2xl border border-slate-200/50 bg-surface shadow-sm ${interactive ? 'transition-shadow duration-200 hover:shadow-md hover:shadow-slate-900/10' : ''} ${className}`}
         >
             {children}
         </m.div>
@@ -36,6 +37,7 @@ export default function Tarjeta({ interactive = false, className = '', children 
  * @param {import('react').ReactNode} [props.actions] Elementos a la derecha (badges, botones).
  */
 export function EncabezadoTarjeta({ title, description, icon, tone = 'cobalt', actions }) {
+    // Franja superior de la tarjeta: icono, título y descripción a la izquierda, acciones a la derecha.
     return (
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-5 py-4">
             <div className="flex items-center gap-3">

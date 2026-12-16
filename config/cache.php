@@ -15,6 +15,7 @@ return [
     |
     */
 
+    // Almacén de caché por defecto (CACHE_STORE).
     'default' => env('CACHE_STORE', 'database'),
 
     /*
@@ -32,6 +33,7 @@ return [
     |
     */
 
+    // Almacenes disponibles: array, database, file, redis, etc.
     'stores' => [
 
         'array' => [
@@ -118,6 +120,7 @@ return [
     |
     */
 
+    // Prefijo de las claves para no mezclar cachés de distintas apps.
     'prefix' => env('CACHE_PREFIX', Str::slug((string) env('APP_NAME', 'laravel')).'-cache-'),
 
     /*
@@ -131,6 +134,7 @@ return [
     |
     */
 
+    // Clases permitidas al deserializar datos en caché (seguridad).
     'serializable_classes' => false,
 
 ];

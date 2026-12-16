@@ -58,12 +58,14 @@ class VisitsCrudTest extends TestCase
             ->where('visits.data.0.reason', 'Mantenimiento de servidores'));
     }
 
+    // Formulario de alta: responde 200 y renderiza la página React correcta.
     public function test_formcreate():void{
         $response = $this->get(route('visits.create'));
         $response->assertOk();
         $response->assertInertia(fn ($page) => $page->component('Visitas/Formulario'));
     }
 
+    // Alta válida: redirige al listado, deja el mensaje flash y guarda en la base.
     public function test_create():void{
         $date=$this->createdatos();
 
@@ -87,6 +89,7 @@ class VisitsCrudTest extends TestCase
         ]);
     }
 
+    // Alta vacía: vuelve al formulario con errores de validación.
     public function test_createsindatos():void{
         $response = $this->from(route('visits.create')) ->post(route('visits.store'), []);
 
@@ -104,6 +107,7 @@ class VisitsCrudTest extends TestCase
         $response->assertSessionHasErrors(['visitor_id', 'department_id']);
     }
 
+    // Formulario de edición: carga el registro existente.
     public function test_edit():void{
         $date=$this->createdatos();
 
@@ -125,6 +129,7 @@ class VisitsCrudTest extends TestCase
             ->where('visit.reason', 'Mantenimiento'));
     }
 
+    // Actualización: cambia el registro, redirige y no crea uno nuevo.
     public function test_actualizar():void{
         $date=$this->createdatos();
 
@@ -155,6 +160,7 @@ class VisitsCrudTest extends TestCase
         ]);
     }
 
+    // Eliminación: borra el registro y redirige con mensaje.
     public function test_delete():void{
         $date=$this->createdatos();
 
@@ -172,6 +178,7 @@ class VisitsCrudTest extends TestCase
         $this->assertDatabaseMissing('visits',['id'=>$visita->id] );
     }
 
+    // Un id que no existe responde 404.
     public function test_inexistente():void{
         $response=$this->get(route('visits.edit',999999));
         $response->assertNotFound();

@@ -28,8 +28,10 @@ class VisitorController extends Controller
      */
     public function index()
     {
+        // Consulta paginada (10 por página) a través del servicio.
         $visitors = $this->visitorService->getAll();
 
+        // Responde con la página React indicada y le pasa los datos como props.
         return Inertia::render('Visitantes/Indice', compact('visitors'));
     }
 
@@ -40,6 +42,7 @@ class VisitorController extends Controller
      */
     public function create()
     {
+        // Responde con la página React indicada y le pasa los datos como props.
         return Inertia::render('Visitantes/Formulario');
     }
 
@@ -51,8 +54,10 @@ class VisitorController extends Controller
      */
     public function store(StoreVisitorRequest $request)
     {
+        // Los datos ya llegan validados por la FormRequest; el servicio los guarda.
         $this->visitorService->create($request->validated());
 
+        // Redirige al listado y deja un mensaje flash que React muestra como aviso.
         return redirect()
             ->route('visitors.index')
             ->with('message', 'Visitante creado correctamente.');
@@ -66,8 +71,10 @@ class VisitorController extends Controller
      */
     public function show(int $id)
     {
+        // Busca el registro; si no existe responde 404 (findOrFail).
         $visitor = $this->visitorService->find($id);
 
+        // Responde con la página React indicada y le pasa los datos como props.
         return Inertia::render('Visitantes/Detalle', compact('visitor'));
     }
 
@@ -79,8 +86,10 @@ class VisitorController extends Controller
      */
     public function edit(int $id)
     {
+        // Busca el registro; si no existe responde 404 (findOrFail).
         $visitor = $this->visitorService->find($id);
 
+        // Responde con la página React indicada y le pasa los datos como props.
         return Inertia::render('Visitantes/Formulario', compact('visitor'));
     }
 
@@ -93,8 +102,10 @@ class VisitorController extends Controller
      */
     public function update(UpdateVisitorRequest $request, int $id)
     {
+        // Actualiza el registro con los datos ya validados.
         $this->visitorService->update($id, $request->validated());
 
+        // Redirige al listado y deja un mensaje flash que React muestra como aviso.
         return redirect()
             ->route('visitors.index')
             ->with('message', 'Visitante actualizado correctamente.');
@@ -108,8 +119,10 @@ class VisitorController extends Controller
      */
     public function destroy(int $id)
     {
+        // Elimina el registro mediante el servicio.
         $this->visitorService->delete($id);
 
+        // Redirige al listado y deja un mensaje flash que React muestra como aviso.
         return redirect()
             ->route('visitors.index')
             ->with('message', 'Visitante eliminado correctamente.');

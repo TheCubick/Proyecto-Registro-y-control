@@ -26,6 +26,7 @@ class departments extends Model
     protected $table = 'departments';
     // puedo eliminar esa linea siempre y cuando tenga el nombre de la tabla en ingles
 
+    // Campos permitidos en asignación masiva (create/update con arrays).
     protected $fillable = ['name', 'building_floor'];
 
     /**
@@ -35,6 +36,7 @@ class departments extends Model
      */
     public function visits(): HasMany
     {
+        // Relación 1:N: un departamento recibe muchas visitas.
         return $this->hasMany(visits::class);
     }
 

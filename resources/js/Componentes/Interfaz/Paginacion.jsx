@@ -18,6 +18,7 @@ const PAGE = 'inline-flex size-8 items-center justify-center rounded-lg text-sm 
  * @param {import('react').ComponentType} props.icon Icono de flecha.
  */
 function Arrow({ url, label, icon: Icon }) {
+    // Sin URL (primera o última página): se muestra un botón deshabilitado.
     if (!url) {
         return (
             <span className={`${PAGE} cursor-not-allowed text-slate-300`} aria-hidden="true">
@@ -39,21 +40,26 @@ function Arrow({ url, label, icon: Icon }) {
  * @param {string} props.noun Sustantivo en plural para el resumen (p. ej. "visitas").
  */
 export default function Paginacion({ paginator, noun }) {
+    // Sin datos o sin registros no se dibuja la paginación.
     if (!paginator?.links || !paginator.total) {
         return null;
     }
 
+    // Laravel incluye «anterior» y «siguiente» dentro de `links`; se quitan porque se dibujan con flechas.
     const pages = paginator.links.slice(1, -1);
 
+    // Resumen «Mostrando X–Y de Z» y, si hay más de una página, los botones de navegación.
     return (
         <div className="flex flex-col items-center justify-between gap-3 border-t border-slate-100 px-5 py-3.5 sm:flex-row">
             <p className="text-xs text-slate-500">
                 Mostrando <span className="font-semibold text-slate-700">{paginator.from}–{paginator.to}</span> de{' '}
                 <span className="font-semibold text-slate-700">{paginator.total}</span> {noun}
             </p>
+            {/* Los botones solo aparecen cuando hay más de una página. */}
             {paginator.last_page > 1 && (
                 <nav className="flex items-center gap-1" aria-label="Paginación">
                     <Arrow url={paginator.prev_page_url} label="Página anterior" icon={ChevronLeft} />
+                    {/* Un enlace por número de página; si no hay URL (huecos) se muestra «…». */}
                     {pages.map((link, index) =>
                         link.url ? (
                             <Link

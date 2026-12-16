@@ -14,8 +14,9 @@ const SIZES = {
  * @param {keyof SIZES} [props.size='sm'] Tamaño del avatar.
  */
 export default function Avatar({ name, size = 'sm' }) {
+    // Círculo con las iniciales del nombre (decorativo para lectores de pantalla).
     return (
-        <span className={`inline-flex shrink-0 items-center justify-center rounded-full bg-linear-to-br from-cobalt-100 to-sky-100 font-semibold text-cobalt-700 ring-2 ring-white ${SIZES[size]}`} aria-hidden="true">
+        <span className={`inline-flex shrink-0 items-center justify-center rounded-full bg-linear-to-br from-cobalt-100 to-sky-100 font-semibold text-cobalt-700 ring-2 ring-surface ${SIZES[size]}`} aria-hidden="true">
             {initials(name)}
         </span>
     );

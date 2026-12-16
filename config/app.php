@@ -13,6 +13,7 @@ return [
     |
     */
 
+    // Nombre de la aplicación (APP_NAME en .env).
     'name' => env('APP_NAME', 'Laravel'),
 
     /*
@@ -26,6 +27,7 @@ return [
     |
     */
 
+    // Entorno: local, testing o production (APP_ENV).
     'env' => env('APP_ENV', 'production'),
 
     /*
@@ -39,6 +41,7 @@ return [
     |
     */
 
+    // Muestra errores detallados; debe estar en false en producción (APP_DEBUG).
     'debug' => (bool) env('APP_DEBUG', false),
 
     /*
@@ -52,6 +55,7 @@ return [
     |
     */
 
+    // URL base de la aplicación, usada al generar enlaces (APP_URL).
     'url' => env('APP_URL', 'http://localhost'),
 
     /*
@@ -65,6 +69,7 @@ return [
     |
     */
 
+    // Zona horaria de la app: UTC (pendiente decidir una local para las horas de entrada/salida).
     'timezone' => 'UTC',
 
     /*
@@ -78,10 +83,13 @@ return [
     |
     */
 
+    // Idioma principal (APP_LOCALE), hoy `en`.
     'locale' => env('APP_LOCALE', 'en'),
 
+    // Idioma de respaldo si falta una traducción.
     'fallback_locale' => env('APP_FALLBACK_LOCALE', 'en'),
 
+    // Idioma de los datos ficticios de factories y seeders.
     'faker_locale' => env('APP_FAKER_LOCALE', 'en_US'),
 
     /*
@@ -95,10 +103,13 @@ return [
     |
     */
 
+    // Algoritmo de cifrado; requiere APP_KEY.
     'cipher' => 'AES-256-CBC',
 
+    // Clave de cifrado de la app (APP_KEY); se genera con `php artisan key:generate`.
     'key' => env('APP_KEY'),
 
+    // Claves anteriores aceptadas al rotar APP_KEY.
     'previous_keys' => [
         ...array_filter(
             explode(',', (string) env('APP_PREVIOUS_KEYS', ''))
@@ -118,6 +129,7 @@ return [
     |
     */
 
+    // Modo mantenimiento (`php artisan down`): dónde se guarda su estado.
     'maintenance' => [
         'driver' => env('APP_MAINTENANCE_DRIVER', 'file'),
         'store' => env('APP_MAINTENANCE_STORE', 'database'),

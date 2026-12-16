@@ -18,6 +18,7 @@ return [
     |
     */
 
+    // Canal de logs por defecto (LOG_CHANNEL).
     'default' => env('LOG_CHANNEL', 'stack'),
 
     /*
@@ -31,6 +32,7 @@ return [
     |
     */
 
+    // Dónde se registran las advertencias de funciones obsoletas.
     'deprecations' => [
         'channel' => env('LOG_DEPRECATIONS_CHANNEL', 'null'),
         'trace' => env('LOG_DEPRECATIONS_TRACE', false),
@@ -50,6 +52,7 @@ return [
     |
     */
 
+    // Canales: stack, single, daily, stderr... Los logs van a storage/logs.
     'channels' => [
 
         'stack' => [

@@ -21,6 +21,7 @@ class VisitService
      */
     public function getAll(): LengthAwarePaginator
     {
+        // Eager loading: trae las relaciones en la misma consulta (evita N+1).
         return visits::with(['visitor', 'department', 'user'])
             ->latest('entry_time')
             ->paginate(10);
@@ -34,6 +35,7 @@ class VisitService
      */
     public function create(array $data): visits
     {
+        // Mass assignment: solo se guardan los campos de $fillable del modelo.
         return visits::create($data);
     }
 
@@ -47,6 +49,7 @@ class VisitService
      */
     public function find(int $id): visits
     {
+        // Eager loading de relaciones; findOrFail lanza 404 si no existe.
         return visits::with(['visitor', 'department', 'user'])->findOrFail($id);
     }
 
@@ -59,6 +62,7 @@ class VisitService
      */
     public function update(int $id, array $data): bool
     {
+        // UPDATE directo por id; true si afectó al menos una fila.
         return visits::where('id', $id)->update($data) > 0;
     }
 
@@ -70,6 +74,7 @@ class VisitService
      */
     public function delete(int $id): bool
     {
+        // DELETE por id; true si se borró una fila.
         return visits::where('id', $id)->delete() > 0;
     }
 }

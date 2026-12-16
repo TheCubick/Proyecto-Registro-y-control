@@ -10,16 +10,19 @@ import { useEffect } from 'react';
 import { Toaster, toast } from 'sonner';
 
 export default function AvisosFlash() {
+    // `flash` y `errors` los comparte el servidor en las props de cada página de Inertia.
     const { flash, errors } = usePage().props;
 
     // Cada visita de Inertia entrega objetos nuevos, por lo que cada efecto se
     // ejecuta una vez por respuesta aunque el texto se repita.
+    // Efecto 1: muestra un aviso verde cuando el servidor envía un mensaje de éxito.
     useEffect(() => {
         if (flash?.message) {
             toast.success('Operación exitosa', { description: flash.message });
         }
     }, [flash]);
 
+    // Efecto 2: muestra un aviso rojo con el número de campos inválidos (errores de validación).
     useEffect(() => {
         const count = Object.keys(errors ?? {}).length;
 
@@ -30,6 +33,7 @@ export default function AvisosFlash() {
         }
     }, [errors]);
 
+    // Contenedor que dibuja los avisos; se monta una sola vez en DisenoApp.
     return (
         <Toaster
             position="top-right"

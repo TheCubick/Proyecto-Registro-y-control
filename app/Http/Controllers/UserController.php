@@ -15,6 +15,7 @@ class UserController extends Controller
     /**
      * Display a listing of the resource.
      */
+    // Plantilla vacía sin rutas: aquí irá el módulo de usuarios y roles (pendiente).
     public function index()
     {
         //

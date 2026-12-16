@@ -19,6 +19,7 @@ return [
     |
     */
 
+    // Renderizado en servidor de Inertia (desactivado: la SPA se renderiza en el navegador).
     'ssr' => [
 
         'enabled' => (bool) env('INERTIA_SSR_ENABLED', true),
@@ -69,6 +70,7 @@ return [
     |
     */
 
+    // Dónde viven las páginas React (`js/Paginas`); los tests comprueban que cada página exista.
     'pages' => [
 
         'ensure_pages_exist' => false,
@@ -106,6 +108,7 @@ return [
     |
     */
 
+    // Opciones para las aserciones assertInertia de los tests.
     'testing' => [
 
         'ensure_pages_exist' => true,
@@ -123,6 +126,7 @@ return [
     |
     */
 
+    // Si se exponen las claves de las props compartidas (como `flash`).
     'expose_shared_prop_keys' => true,
 
     /*
@@ -136,6 +140,7 @@ return [
     |
     */
 
+    // Guarda la URL previa para volver atrás tras una acción.
     'store_previous_url' => false,
 
     /*
@@ -150,6 +155,7 @@ return [
     |
     */
 
+    // Opciones del historial del navegador (cifrado de historial).
     'history' => [
 
         'encrypt' => (bool) env('INERTIA_ENCRYPT_HISTORY', false),
@@ -167,6 +173,7 @@ return [
     |
     */
 
+    // Herramientas de depuración de Inertia.
     'devtools' => [
 
         'enabled' => env('INERTIA_DEVTOOLS_ENABLED'),
@@ -228,6 +235,7 @@ return [
     |
     */
 
+    // Evita perder precisión con enteros muy grandes en el JSON.
     'preserve_big_integers' => (bool) env('INERTIA_PRESERVE_BIG_INTEGERS', false),
 
 ];

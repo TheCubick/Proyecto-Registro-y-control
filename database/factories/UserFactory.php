@@ -14,6 +14,7 @@ class UserFactory extends Factory
     /**
      * The current password being used by the factory.
      */
+    // Contraseña ya cifrada, compartida para no repetir el hash en cada usuario.
     protected static ?string $password;
 
     /**
@@ -23,6 +24,7 @@ class UserFactory extends Factory
      */
     public function definition(): array
     {
+        // Usuario ficticio con contraseña 'password' y un rol al azar.
         return [
             'name' => fake()->name(),
             'email' => fake()->unique()->safeEmail(),

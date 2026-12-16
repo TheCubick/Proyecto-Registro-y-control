@@ -18,6 +18,7 @@ return [
     |
     */
 
+    // Dónde se guardan las sesiones (SESSION_DRIVER); aquí, en la base de datos.
     'driver' => env('SESSION_DRIVER', 'database'),
 
     /*
@@ -32,8 +33,10 @@ return [
     |
     */
 
+    // Minutos de inactividad antes de que expire la sesión.
     'lifetime' => (int) env('SESSION_LIFETIME', 120),
 
+    // Cierra la sesión al cerrar el navegador.
     'expire_on_close' => env('SESSION_EXPIRE_ON_CLOSE', false),
 
     /*
@@ -47,6 +50,7 @@ return [
     |
     */
 
+    // Cifra los datos de la sesión.
     'encrypt' => env('SESSION_ENCRYPT', false),
 
     /*
@@ -60,6 +64,7 @@ return [
     |
     */
 
+    // Carpeta de sesiones del driver `file`.
     'files' => storage_path('framework/sessions'),
 
     /*
@@ -73,6 +78,7 @@ return [
     |
     */
 
+    // Conexión de base de datos para sesiones.
     'connection' => env('SESSION_CONNECTION'),
 
     /*
@@ -86,6 +92,7 @@ return [
     |
     */
 
+    // Tabla `sessions` donde se guardan.
     'table' => env('SESSION_TABLE', 'sessions'),
 
     /*
@@ -101,6 +108,7 @@ return [
     |
     */
 
+    // Almacén de caché usado por drivers basados en caché.
     'store' => env('SESSION_STORE'),
 
     /*
@@ -114,6 +122,7 @@ return [
     |
     */
 
+    // Probabilidad de limpiar sesiones viejas.
     'lottery' => [2, 100],
 
     /*
@@ -127,6 +136,7 @@ return [
     |
     */
 
+    // Nombre de la cookie de sesión.
     'cookie' => env(
         'SESSION_COOKIE',
         Str::slug((string) env('APP_NAME', 'laravel')).'-session'
@@ -143,6 +153,7 @@ return [
     |
     */
 
+    // Ruta para la que es válida la cookie.
     'path' => env('SESSION_PATH', '/'),
 
     /*
@@ -156,6 +167,7 @@ return [
     |
     */
 
+    // Dominio de la cookie (SESSION_DOMAIN).
     'domain' => env('SESSION_DOMAIN'),
 
     /*
@@ -169,6 +181,7 @@ return [
     |
     */
 
+    // Solo envía la cookie por HTTPS.
     'secure' => env('SESSION_SECURE_COOKIE'),
 
     /*
@@ -182,6 +195,7 @@ return [
     |
     */
 
+    // La cookie no es accesible desde JavaScript (protege contra XSS).
     'http_only' => env('SESSION_HTTP_ONLY', true),
 
     /*
@@ -199,6 +213,7 @@ return [
     |
     */
 
+    // Política SameSite de la cookie (protege contra CSRF).
     'same_site' => env('SESSION_SAME_SITE', 'lax'),
 
     /*
@@ -212,6 +227,7 @@ return [
     |
     */
 
+    // Cookie particionada por sitio.
     'partitioned' => env('SESSION_PARTITIONED_COOKIE', false),
 
     /*
@@ -228,6 +244,7 @@ return [
     |
     */
 
+    // Formato de serialización de la sesión.
     'serialization' => 'json',
 
 ];

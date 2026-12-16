@@ -9,17 +9,19 @@ import { Link } from '@inertiajs/react';
 import { m } from 'framer-motion';
 import { buttonMotion } from '../../utilidades/movimiento';
 
+// Versión animada del enlace de Inertia para que EnlaceBoton tenga la misma micro-animación que Boton.
 const MotionLink = m.create(Link);
 
+// Estilos comunes, variantes de color y tamaños; `classes` los combina.
 const BASE = 'inline-flex items-center justify-center whitespace-nowrap rounded-[10px] font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-4 disabled:pointer-events-none disabled:opacity-60';
 
 const VARIANTS = {
     primary: 'bg-cobalt-600 text-white shadow-md shadow-cobalt-600/20 hover:bg-cobalt-700 hover:shadow-lg hover:shadow-cobalt-600/25 focus-visible:ring-cobalt-600/30',
-    secondary: 'border border-slate-300 bg-white text-cobalt-700 shadow-sm shadow-slate-900/5 hover:border-slate-400 hover:bg-slate-50 focus-visible:ring-cobalt-600/20',
-    danger: 'border border-rose-200 bg-white text-rose-600 hover:border-rose-300 hover:bg-rose-50 focus-visible:ring-rose-500/20',
+    secondary: 'border border-slate-300 bg-surface text-cobalt-700 shadow-sm shadow-slate-900/5 hover:border-slate-400 hover:bg-slate-50 focus-visible:ring-cobalt-600/20',
+    danger: 'border border-rose-200 bg-surface text-rose-600 hover:border-rose-300 hover:bg-rose-50 focus-visible:ring-rose-500/20',
     dangerSolid: 'bg-rose-600 text-white shadow-md shadow-rose-600/20 hover:bg-rose-700 focus-visible:ring-rose-500/30',
     ghost: 'text-slate-600 hover:bg-slate-100 hover:text-ink focus-visible:ring-cobalt-600/20',
-    light: 'bg-white text-cobalt-700 shadow-md shadow-cobalt-900/10 hover:bg-cobalt-50 focus-visible:ring-white/40',
+    light: 'bg-surface text-cobalt-700 shadow-md shadow-cobalt-900/10 hover:bg-cobalt-50 focus-visible:ring-white/40',
     outlineLight: 'border border-white/30 bg-white/10 text-white backdrop-blur-sm hover:bg-white/20 focus-visible:ring-white/40',
 };
 
@@ -38,6 +40,7 @@ const SIZES = {
  * @returns {string}
  */
 function classes(variant, size, className) {
+    // Une base, variante, tamaño y las clases extra recibidas.
     return `${BASE} ${VARIANTS[variant]} ${SIZES[size]} ${className}`;
 }
 
@@ -52,6 +55,7 @@ function classes(variant, size, className) {
  * @param {'button'|'submit'} [props.type='button'] Tipo nativo del botón.
  */
 export default function Boton({ variant = 'primary', size = 'md', icon: Icon, iconRight: IconRight, type = 'button', className = '', disabled, children, ...props }) {
+    // Botón animado (se omite la animación si está deshabilitado); los iconos izquierdo y derecho son opcionales.
     return (
         <m.button type={type} disabled={disabled} className={classes(variant, size, className)} {...(disabled ? {} : buttonMotion)} {...props}>
             {Icon && <Icon aria-hidden="true" />}
@@ -72,6 +76,7 @@ export default function Boton({ variant = 'primary', size = 'md', icon: Icon, ic
  * @param {import('react').ComponentType} [props.iconRight] Icono a la derecha.
  */
 export function EnlaceBoton({ href, variant = 'primary', size = 'md', icon: Icon, iconRight: IconRight, className = '', children, ...props }) {
+    // Enlace de Inertia con apariencia de botón: navega sin recargar la página.
     return (
         <MotionLink href={href} className={classes(variant, size, className)} {...buttonMotion} {...props}>
             {Icon && <Icon aria-hidden="true" />}

@@ -17,6 +17,7 @@ class visitorsFactory extends Factory
      */
     public function definition(): array
     {
+        // Datos ficticios para pruebas y seeders.
         return [
             'full_name' => fake()->name(),
             'identification_number' => fake()->unique()->numerify('VST-####'),

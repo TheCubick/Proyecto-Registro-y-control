@@ -29,10 +29,12 @@ import DisenoApp from '../../Disenos/DisenoApp';
 const dateValue = value => (value ? value.slice(0, 16) : '');
 
 export default function Formulario({ visit, visitors, departments, users }) {
+    // Con una visita existente se muestra el formulario de edición; sin ella, el asistente de 4 pasos.
     if (visit) {
         return <EditVisitForm visit={visit} visitors={visitors} departments={departments} users={users} />;
     }
 
+    // Alta: el asistente por pasos reemplaza al formulario clásico.
     return (
         <DisenoApp>
             <Head title="Nueva visita" />
@@ -47,7 +49,9 @@ export default function Formulario({ visit, visitors, departments, users }) {
  * @param {Object} props Mismas props que la página.
  */
 function EditVisitForm({ visit, visitors, departments, users }) {
+    // Este formulario solo se abre con una visita existente, por lo que `editing` es verdadero.
     const editing = Boolean(visit);
+    // Valores iniciales tomados de la visita; las fechas se recortan al formato de datetime-local.
     const form = useForm({
         visitor_id: visit?.visitor_id ?? '',
         department_id: visit?.department_id ?? '',
@@ -62,6 +66,7 @@ function EditVisitForm({ visit, visitors, departments, users }) {
     /** @param {import('react').FormEvent} event */
     const submit = event => {
         event.preventDefault();
+        // PUT para actualizar la visita.
         editing ? form.put(`/visitas/${visit.id}`) : form.post('/visitas');
     };
 
@@ -87,6 +92,7 @@ function EditVisitForm({ visit, visitors, departments, users }) {
         </CampoFormulario>
     );
 
+    // Renderizado: formulario en tres secciones (visitante y destino, detalle, horario y estado).
     return (
         <DisenoApp>
             <Head title={editing ? 'Editar visita' : 'Nueva visita'} />
@@ -97,8 +103,10 @@ function EditVisitForm({ visit, visitors, departments, users }) {
                 maxWidth="max-w-2xl"
                 onSubmit={submit}
             >
+                {/* Sección 1: visitante, departamento y usuario responsable. */}
                 <SeccionFormulario step={1} title="Visitante y destino">
                     {select('Visitante', 'visitor_id', visitors, item => `${item.full_name} - ${item.identification_number}`, Users)}
+                    {/* Enlace para registrar al visitante si no aparece (solo se muestra en altas). */}
                     {!editing && (
                         <p className="-mt-2 text-xs text-slate-500">
                             ¿La persona no aparece?{' '}
@@ -112,6 +120,7 @@ function EditVisitForm({ visit, visitors, departments, users }) {
                     {select('Usuario responsable', 'user_id', users, item => `${item.name} - ${item.email}`, UserCheck)}
                 </SeccionFormulario>
 
+                {/* Sección 2: motivo y número de gafete. */}
                 <SeccionFormulario step={2} title="Detalle de la visita">
                     <CampoFormulario id="reason" label="Motivo" error={form.errors.reason}>
                         <CampoTexto
@@ -136,6 +145,7 @@ function EditVisitForm({ visit, visitors, departments, users }) {
                     </CampoFormulario>
                 </SeccionFormulario>
 
+                {/* Sección 3: horas de entrada y salida, y estado de la visita. */}
                 <SeccionFormulario step={3} title="Horario y estado">
                     <div className="grid gap-4 sm:grid-cols-2">
                         <CampoFormulario id="entry_time" label="Entrada" error={form.errors.entry_time}>
@@ -162,6 +172,7 @@ function EditVisitForm({ visit, visitors, departments, users }) {
                     </div>
                     <CampoFormulario id="status" label="Estado" error={form.errors.status}>
                         <CampoSeleccion id="status" icon={Activity} value={form.data.status} onChange={e => form.setData('status', e.target.value)} error={form.errors.status} required>
+                            {/* Opciones de estado tomadas del catálogo de estadoVisita.js. */}
                             {Object.entries(VISIT_STATUSES).map(([value, meta]) => (
                                 <option key={value} value={value}>
                                     {meta.option}
@@ -171,6 +182,7 @@ function EditVisitForm({ visit, visitors, departments, users }) {
                     </CampoFormulario>
                 </SeccionFormulario>
 
+                {/* Botones Cancelar y Actualizar. */}
                 <AccionesFormulario cancelHref="/visitas" processing={form.processing} editing={editing} />
             </ContenedorFormulario>
         </DisenoApp>

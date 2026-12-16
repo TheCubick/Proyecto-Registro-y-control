@@ -32,8 +32,10 @@ class VisitController extends Controller
      */
     public function index()
     {
+        // Consulta paginada con visitante, departamento y usuario cargados.
         $visits = $this->visitService->getAll();
 
+        // Responde con la página React indicada y le pasa los datos como props.
         return Inertia::render('Visitas/Indice', compact('visits'));
     }
 
@@ -44,9 +46,13 @@ class VisitController extends Controller
      */
     public function create()
     {
+        // Responde con la página React indicada y le pasa los datos como props.
         return Inertia::render('Visitas/Formulario', [
+            // Catálogo de visitantes para el select del formulario.
             'visitors' => visitors::orderBy('full_name')->get(),
+            // Catálogo de departamentos para el select del formulario.
             'departments' => departments::orderBy('name')->get(),
+            // Catálogo de usuarios (operadores) para el select del formulario.
             'users' => User::orderBy('name')->get(),
         ]);
     }
@@ -59,8 +65,10 @@ class VisitController extends Controller
      */
     public function store(StoreVisitRequest $request)
     {
+        // Los datos ya llegan validados por la FormRequest; el servicio los guarda.
         $this->visitService->create($request->validated());
 
+        // Redirige al listado y deja un mensaje flash que React muestra como aviso.
         return redirect()
             ->route('visits.index')
             ->with('message', 'Visita creada correctamente.');
@@ -74,8 +82,10 @@ class VisitController extends Controller
      */
     public function show(int $id)
     {
+        // Busca la visita con sus relaciones; si no existe responde 404.
         $visit = $this->visitService->find($id);
 
+        // Responde con la página React indicada y le pasa los datos como props.
         return Inertia::render('Visitas/Detalle', compact('visit'));
     }
 
@@ -87,12 +97,17 @@ class VisitController extends Controller
      */
     public function edit(int $id)
     {
+        // Busca la visita con sus relaciones; si no existe responde 404.
         $visit = $this->visitService->find($id);
 
+        // Responde con la página React indicada y le pasa los datos como props.
         return Inertia::render('Visitas/Formulario', [
             'visit' => $visit,
+            // Catálogo de visitantes para el select del formulario.
             'visitors' => visitors::orderBy('full_name')->get(),
+            // Catálogo de departamentos para el select del formulario.
             'departments' => departments::orderBy('name')->get(),
+            // Catálogo de usuarios (operadores) para el select del formulario.
             'users' => User::orderBy('name')->get(),
         ]);
     }
@@ -106,8 +121,10 @@ class VisitController extends Controller
      */
     public function update(UpdateVisitRequest $request, int $id)
     {
+        // Actualiza el registro con los datos ya validados.
         $this->visitService->update($id, $request->validated());
 
+        // Redirige al listado y deja un mensaje flash que React muestra como aviso.
         return redirect()
             ->route('visits.index')
             ->with('message', 'Visita actualizada correctamente.');
@@ -121,8 +138,10 @@ class VisitController extends Controller
      */
     public function destroy(int $id)
     {
+        // Elimina el registro mediante el servicio.
         $this->visitService->delete($id);
 
+        // Redirige al listado y deja un mensaje flash que React muestra como aviso.
         return redirect()
             ->route('visits.index')
             ->with('message', 'Visita eliminada correctamente.');

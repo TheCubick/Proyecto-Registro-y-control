@@ -2,6 +2,7 @@
  * Utilidades de formato para fechas, duraciones y nombres en la interfaz.
  */
 
+// Formateadores creados una sola vez y reutilizados: fecha con hora, y solo fecha (español de México).
 const dateTimeFormatter = new Intl.DateTimeFormat('es-MX', { dateStyle: 'medium', timeStyle: 'short' });
 const dateFormatter = new Intl.DateTimeFormat('es-MX', { dateStyle: 'medium' });
 
@@ -12,10 +13,12 @@ const dateFormatter = new Intl.DateTimeFormat('es-MX', { dateStyle: 'medium' });
  * @returns {Date|null} La fecha, o `null` si el valor está vacío o no es válido.
  */
 function toDate(value) {
+    // Sin valor no hay fecha que convertir.
     if (!value) {
         return null;
     }
 
+    // `new Date` no lanza error con texto inválido; se detecta con getTime() (NaN).
     const date = new Date(value);
     return Number.isNaN(date.getTime()) ? null : date;
 }
@@ -53,18 +56,22 @@ export function formatDate(value, fallback = '—') {
  * @returns {string|null} La duración, o `null` si las fechas no son válidas.
  */
 export function formatDuration(start, end = null) {
+    // Si no hay fecha de fin se usa «ahora», para las visitas que siguen dentro.
     const from = toDate(start);
     const to = end ? toDate(end) : new Date();
 
+    // Fechas inválidas, o fin anterior al inicio: no hay duración que mostrar.
     if (!from || !to || to < from) {
         return null;
     }
 
+    // Se descompone la diferencia en minutos totales, días, horas y minutos restantes.
     const minutes = Math.floor((to - from) / 60000);
     const days = Math.floor(minutes / 1440);
     const hours = Math.floor((minutes % 1440) / 60);
     const rest = minutes % 60;
 
+    // Para estancias largas solo se muestran días y horas.
     if (days > 0) {
         return `${days} d ${hours} h`;
     }
@@ -79,10 +86,12 @@ export function formatDuration(start, end = null) {
  * @returns {string}
  */
 export function initials(name) {
+    // Sin nombre se muestra un signo de interrogación en el avatar.
     if (!name) {
         return '?';
     }
 
+    // Toma la primera letra de las dos primeras palabras, en mayúscula.
     return name
         .trim()
         .split(/\s+/)

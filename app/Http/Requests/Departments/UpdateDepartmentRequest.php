@@ -23,6 +23,7 @@ class UpdateDepartmentRequest extends FormRequest
      */
     public function authorize(): bool
     {
+        // Sin autenticación por ahora: todos pueden enviar el formulario (pendiente RBAC).
         return true;
     }
 
@@ -33,13 +34,17 @@ class UpdateDepartmentRequest extends FormRequest
      */
     public function rules(): array
     {
+        // Reglas por campo; si alguna falla, Laravel redirige con los errores a `form.errors`.
         return [
+            // Nombre del departamento: obligatorio y único.
             'name' => [
                 'required',
                 'string',
                 'max:255',
+                // Nombre único; en edición se ignora el propio registro (ID de la ruta).
                 Rule::unique('departments', 'name')->ignore($this->route('id')),
             ],
+            // Edificio o piso donde está el departamento.
             'building_floor' => [
                 'required',
                 'string',
@@ -55,6 +60,7 @@ class UpdateDepartmentRequest extends FormRequest
      */
     public function messages(): array
     {
+        // Texto que ve el usuario cuando falla una regla concreta (campo.regla => mensaje).
         return [
             'name.unique' => 'Este departamento ya existe.',
         ];
