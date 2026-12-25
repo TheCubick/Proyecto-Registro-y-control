@@ -4,13 +4,12 @@ namespace App\Http\Controllers;
 
 use App\service\users\UserService;
 use Illuminate\Http\Request;
-use Inertia\Inertia;
 
 /**
  * Controlador del módulo de usuarios (rutas `users.*`).
  *
  * Recibe las peticiones y delega la persistencia a UserService; responde con
- * páginas de Inertia o redirecciones con mensaje flash.
+ * vistas Blade o redirecciones con mensaje flash.
  * Pendiente: FormRequests (`app/Http/Requests/Users`) y RBAC. Ver docs/backend_rutas.md (§5–6).
  */
 class UserController extends Controller
@@ -28,24 +27,24 @@ class UserController extends Controller
     /**
      * Lista los usuarios, 32 por página.
      *
-     * @return \Inertia\Response Página React `Usuarios/Indice` con la prop `users`.
+     * @return \Illuminate\View\View Vista `usuarios.indice` con la variable `users`.
      */
     public function index()
     {
         // El servicio devuelve la consulta paginada.
         $users = $this->userService->paginate(32);
-        // Responde con la página React indicada y le pasa los datos como props.
-        return Inertia::render('Usuarios/Indice', compact('users'));
+        // Responde con la vista Blade indicada y le pasa los datos.
+        return view('usuarios.indice', compact('users'));
     }
 
     /**
      * Muestra el formulario de alta.
      *
-     * @return \Inertia\Response Página React `Usuarios/Formulario`.
+     * @return \Illuminate\View\View Vista `usuarios.formulario`.
      */
     public function create()
     {
-        return Inertia::render('Usuarios/Formulario');
+        return view('usuarios.formulario');
     }
 
     /**
@@ -66,24 +65,24 @@ class UserController extends Controller
      * Muestra la ficha de un usuario.
      *
      * @param  int  $id
-     * @return \Inertia\Response Página React `Usuarios/Detalle` con la prop `user`.
+     * @return \Illuminate\View\View Vista `usuarios.detalle` con la variable `user`.
      */
     public function show(int $id)
     {
         $user = $this->userService->find($id);
-        return Inertia::render('Usuarios/Detalle', compact('user'));
+        return view('usuarios.detalle', compact('user'));
     }
 
     /**
      * Muestra el formulario de edición.
      *
      * @param  int  $id
-     * @return \Inertia\Response Página React `Usuarios/Formulario` con la prop `user`.
+     * @return \Illuminate\View\View Vista `usuarios.formulario` con la variable `user`.
      */
     public function edit(int $id)
     {
         $user = $this->userService->find($id);
-        return Inertia::render('Usuarios/Formulario', compact('user'));
+        return view('usuarios.formulario', compact('user'));
     }
 
     /**
@@ -96,7 +95,14 @@ class UserController extends Controller
     public function update(Request $request, int $id)
     {
         // TODO: validar con una FormRequest; mientras tanto solo se toman los campos esperados.
-        $this->userService->update($id, $request->only(['name', 'email', 'password']));
+        $data = $request->only(['name', 'email', 'password']);
+
+        // Contraseña vacía significa "no cambiarla": se quita para no guardar un null.
+        if (blank($data['password'] ?? null)) {
+            unset($data['password']);
+        }
+
+        $this->userService->update($id, $data);
 
         return redirect()->route('users.index')->with('message', 'Usuario actualizado exitosamente.');
     }

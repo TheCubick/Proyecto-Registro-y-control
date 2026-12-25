@@ -4,7 +4,7 @@
 # ─────────────────────────────────────────────────────────────────────────────
 FROM php:8.4-apache
 
-# Versión LTS de Node.js usada para compilar el frontend (React + Vite)
+# Versión LTS de Node.js usada para compilar los assets (Tailwind + Alpine.js con Vite)
 ARG NODE_MAJOR=22
 
 ENV COMPOSER_ALLOW_SUPERUSER=1 \

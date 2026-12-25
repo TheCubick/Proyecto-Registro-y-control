@@ -21,19 +21,17 @@ class DepartmentCrudTest extends TestCase
         $response = $this->get(route('departments.index'));
 
         $response->assertStatus(200);
-        $response->assertInertia(fn ($page) => $page
-            ->component('Departamentos/Indice')
-            ->has('departments.data', 1)
-            ->where('departments.data.0.id', $department->id));
+        $response->assertViewIs('departamentos.indice');
+        $response->assertViewHas('departments', fn ($lista) => $lista->count() === 1 && $lista->first()->is($department));
     }
 
-    // Formulario de alta: responde 200 y renderiza la página React correcta.
+    // Formulario de alta: responde 200 y muestra la vista correcta.
     public function test_formcreate(): void
     {
         $response = $this->get(route('departments.create'));
 
         $response->assertOk();
-        $response->assertInertia(fn ($page) => $page->component('Departamentos/Formulario'));
+        $response->assertViewIs('departamentos.formulario');
     }
 
     // Alta válida: redirige al listado, deja el mensaje flash y guarda en la base.
@@ -90,11 +88,11 @@ class DepartmentCrudTest extends TestCase
         $response = $this->get(route('departments.edit', $department->id));
 
         $response->assertOk();
-        $response->assertInertia(fn ($page) => $page
-            ->component('Departamentos/Formulario')
-            ->where('department.id', $department->id)
-            ->where('department.name', 'Soporte')
-            ->where('department.building_floor', 'Piso 2'));
+        $response->assertViewIs('departamentos.formulario');
+        $response->assertViewHas('department', fn ($registro) => $registro->is($department));
+        // Los campos llegan precargados.
+        $response->assertSee('value="Soporte"', false);
+        $response->assertSee('value="Piso 2"', false);
     }
 
     // Actualización: cambia el registro, redirige y no crea uno nuevo.

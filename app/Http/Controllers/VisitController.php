@@ -8,7 +8,6 @@ use App\Models\departments;
 use App\Models\User;
 use App\Models\visitors;
 use App\service\visits\VisitService;
-use Inertia\Inertia;
 
 /**
  * Controlador del módulo de visitas (rutas `visits.*`).
@@ -28,26 +27,26 @@ class VisitController extends Controller
     /**
      * Lista las visitas con sus relaciones, 32 por página.
      *
-     * @return \Inertia\Response Página React `Visitas/Indice` con la prop `visits`.
+     * @return \Illuminate\View\View Vista `visitas.indice` con la variable `visits`.
      */
     public function index()
     {
         // Consulta paginada con visitante, departamento y usuario cargados.
         $visits = $this->visitService->getAll();
 
-        // Responde con la página React indicada y le pasa los datos como props.
-        return Inertia::render('Visitas/Indice', compact('visits'));
+        // Responde con la vista Blade indicada y le pasa los datos.
+        return view('visitas.indice', compact('visits'));
     }
 
     /**
      * Muestra el formulario de alta con los catálogos ordenados alfabéticamente.
      *
-     * @return \Inertia\Response Página React `Visitas/Formulario` con `visitors`, `departments` y `users`.
+     * @return \Illuminate\View\View Vista `visitas.formulario` con `visitors`, `departments` y `users`.
      */
     public function create()
     {
-        // Responde con la página React indicada y le pasa los datos como props.
-        return Inertia::render('Visitas/Formulario', [
+        // Responde con la vista Blade indicada y le pasa los datos.
+        return view('visitas.formulario', [
             // Catálogo de visitantes para el select del formulario.
             'visitors' => visitors::orderBy('full_name')->get(),
             // Catálogo de departamentos para el select del formulario.
@@ -68,7 +67,7 @@ class VisitController extends Controller
         // Los datos ya llegan validados por la FormRequest; el servicio los guarda.
         $this->visitService->create($request->validated());
 
-        // Redirige al listado y deja un mensaje flash que React muestra como aviso.
+        // Redirige al listado y deja un mensaje flash que la plantilla muestra como aviso.
         return redirect()
             ->route('visits.index')
             ->with('message', 'Visita creada correctamente.');
@@ -78,30 +77,30 @@ class VisitController extends Controller
      * Muestra el detalle de una visita.
      *
      * @param  int  $id
-     * @return \Inertia\Response Página React `Visitas/Detalle` con la prop `visit`.
+     * @return \Illuminate\View\View Vista `visitas.detalle` con la variable `visit`.
      */
     public function show(int $id)
     {
         // Busca la visita con sus relaciones; si no existe responde 404.
         $visit = $this->visitService->find($id);
 
-        // Responde con la página React indicada y le pasa los datos como props.
-        return Inertia::render('Visitas/Detalle', compact('visit'));
+        // Responde con la vista Blade indicada y le pasa los datos.
+        return view('visitas.detalle', compact('visit'));
     }
 
     /**
      * Muestra el formulario de edición con la visita y los catálogos.
      *
      * @param  int  $id
-     * @return \Inertia\Response Página React `Visitas/Formulario`.
+     * @return \Illuminate\View\View Vista `visitas.formulario`.
      */
     public function edit(int $id)
     {
         // Busca la visita con sus relaciones; si no existe responde 404.
         $visit = $this->visitService->find($id);
 
-        // Responde con la página React indicada y le pasa los datos como props.
-        return Inertia::render('Visitas/Formulario', [
+        // Responde con la vista Blade indicada y le pasa los datos.
+        return view('visitas.formulario', [
             'visit' => $visit,
             // Catálogo de visitantes para el select del formulario.
             'visitors' => visitors::orderBy('full_name')->get(),
@@ -124,7 +123,7 @@ class VisitController extends Controller
         // Actualiza el registro con los datos ya validados.
         $this->visitService->update($id, $request->validated());
 
-        // Redirige al listado y deja un mensaje flash que React muestra como aviso.
+        // Redirige al listado y deja un mensaje flash que la plantilla muestra como aviso.
         return redirect()
             ->route('visits.index')
             ->with('message', 'Visita actualizada correctamente.');
@@ -141,7 +140,7 @@ class VisitController extends Controller
         // Elimina el registro mediante el servicio.
         $this->visitService->delete($id);
 
-        // Redirige al listado y deja un mensaje flash que React muestra como aviso.
+        // Redirige al listado y deja un mensaje flash que la plantilla muestra como aviso.
         return redirect()
             ->route('visits.index')
             ->with('message', 'Visita eliminada correctamente.');

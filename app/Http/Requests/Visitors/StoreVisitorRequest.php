@@ -8,7 +8,7 @@ use Illuminate\Foundation\Http\FormRequest;
  * Valida los datos para el alta de un visitante.
  *
  * Laravel ejecuta esta clase antes de entrar al controlador: si la validación
- * falla, redirige de vuelta con los errores, que Inertia expone en `form.errors`.
+ * falla, redirige de vuelta con los errores, que Blade expone en `$errors`.
  * Regla de negocio: El número de identificación debe ser único en la tabla `visitors`.
  */
 class StoreVisitorRequest extends FormRequest
@@ -33,7 +33,7 @@ class StoreVisitorRequest extends FormRequest
      */
     public function rules(): array
     {
-        // Reglas por campo; si alguna falla, Laravel redirige con los errores a `form.errors`.
+        // Reglas por campo; si alguna falla, Laravel redirige con los errores (`$errors` en Blade).
         return [
             // Nombre completo obligatorio.
             'full_name' => ['required', 'string', 'max:255'],

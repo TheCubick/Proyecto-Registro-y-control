@@ -9,7 +9,7 @@ use Illuminate\Validation\Rule;
  * Valida los datos para la edición de un departamento.
  *
  * Laravel ejecuta esta clase antes de entrar al controlador: si la validación
- * falla, redirige de vuelta con los errores, que Inertia expone en `form.errors`.
+ * falla, redirige de vuelta con los errores, que Blade expone en `$errors`.
  * Regla de negocio: El nombre debe ser único, ignorando el propio registro que se edita.
  */
 class UpdateDepartmentRequest extends FormRequest
@@ -34,7 +34,7 @@ class UpdateDepartmentRequest extends FormRequest
      */
     public function rules(): array
     {
-        // Reglas por campo; si alguna falla, Laravel redirige con los errores a `form.errors`.
+        // Reglas por campo; si alguna falla, Laravel redirige con los errores (`$errors` en Blade).
         return [
             // Nombre del departamento: obligatorio y único.
             'name' => [

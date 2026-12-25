@@ -21,17 +21,15 @@ class VisitorsCrudTest extends TestCase
 
         $response = $this->get(route('visitors.index'));
         $response->assertStatus(200);
-        $response->assertInertia(fn ($page) => $page
-            ->component('Visitantes/Indice')
-            ->has('visitors.data', 1)
-            ->where('visitors.data.0.id', $prueba->id));
+        $response->assertViewIs('visitantes.indice');
+        $response->assertViewHas('visitors', fn ($lista) => $lista->count() === 1 && $lista->first()->is($prueba));
     }
 
     // prueba el boton de crear
     public function test_formcreate():void{
         $response = $this->get(route('visitors.create'));
         $response->assertOk();
-        $response->assertInertia(fn ($page) => $page->component('Visitantes/Formulario'));
+        $response->assertViewIs('visitantes.formulario');
     }
 
     // guarda datos
@@ -87,10 +85,9 @@ class VisitorsCrudTest extends TestCase
         $response = $this->get(route('visitors.edit', $prueba->id));
 
         $response->assertOk();
-        $response->assertInertia(fn ($page) => $page
-            ->component('Visitantes/Formulario')
-            ->where('visitor.id', $prueba->id)
-            ->where('visitor.identification_number', 'vst-1111'));
+        $response->assertViewIs('visitantes.formulario');
+        $response->assertViewHas('visitor', fn ($registro) => $registro->is($prueba));
+        $response->assertSee('value="vst-1111"', false);
     }
 
     // actualiza los datos

@@ -9,7 +9,7 @@ use Illuminate\Validation\Rule;
  * Valida los datos para el registro de una visita.
  *
  * Laravel ejecuta esta clase antes de entrar al controlador: si la validación
- * falla, redirige de vuelta con los errores, que Inertia expone en `form.errors`.
+ * falla, redirige de vuelta con los errores, que Blade expone en `$errors`.
  * Regla de negocio: Visitante, departamento y usuario deben existir; la salida no puede ser anterior a la entrada.
  */
 class StoreVisitRequest extends FormRequest
@@ -34,7 +34,7 @@ class StoreVisitRequest extends FormRequest
      */
     public function rules(): array
     {
-        // Reglas por campo; si alguna falla, Laravel redirige con los errores a `form.errors`.
+        // Reglas por campo; si alguna falla, Laravel redirige con los errores (`$errors` en Blade).
         return [
             // El visitante debe existir en la tabla visitors.
             'visitor_id' => ['required', 'integer', 'exists:visitors,id'],

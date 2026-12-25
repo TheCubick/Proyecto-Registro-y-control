@@ -52,17 +52,16 @@ class VisitsCrudTest extends TestCase
         $response= $this->get(route('visits.index'));
 
         $response->assertStatus(200);
-        $response->assertInertia(fn ($page) => $page
-            ->component('Visitas/Indice')
-            ->has('visits.data', 1)
-            ->where('visits.data.0.reason', 'Mantenimiento de servidores'));
+        $response->assertViewIs('visitas.indice');
+        $response->assertViewHas('visits', fn ($lista) => $lista->count() === 1);
+        $response->assertSee('Mantenimiento de servidores');
     }
 
-    // Formulario de alta: responde 200 y renderiza la página React correcta.
+    // Formulario de alta: responde 200 y muestra la vista correcta.
     public function test_formcreate():void{
         $response = $this->get(route('visits.create'));
         $response->assertOk();
-        $response->assertInertia(fn ($page) => $page->component('Visitas/Formulario'));
+        $response->assertViewIs('visitas.formulario');
     }
 
     // Alta válida: redirige al listado, deja el mensaje flash y guarda en la base.
@@ -123,10 +122,9 @@ class VisitsCrudTest extends TestCase
         $response = $this->get(route('visits.edit', $visita->id));
 
         $response->assertOk();
-        $response->assertInertia(fn ($page) => $page
-            ->component('Visitas/Formulario')
-            ->where('visit.id', $visita->id)
-            ->where('visit.reason', 'Mantenimiento'));
+        $response->assertViewIs('visitas.formulario');
+        $response->assertViewHas('visit', fn ($registro) => $registro->is($visita));
+        $response->assertSee('value="Mantenimiento"', false);
     }
 
     // Actualización: cambia el registro, redirige y no crea uno nuevo.

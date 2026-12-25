@@ -7,13 +7,12 @@ use App\Http\Requests\Departments\StoreDepartmentRequest;
 use App\Models\departments;
 use App\service\departments\DepartmentService;
 use App\Http\Requests\Departments\UpdateDepartmentRequest;
-use Inertia\Inertia;
 
 /**
  * Controlador del módulo de departamentos (rutas `departments.*`).
  *
  * Recibe las peticiones, delega la validación a las FormRequests y la persistencia
- * a DepartmentService, y responde con páginas de Inertia o redirecciones con mensaje flash.
+ * a DepartmentService, y responde con vistas Blade o redirecciones con mensaje flash.
  */
 class Departmentscontroller extends Controller
 {
@@ -30,25 +29,25 @@ class Departmentscontroller extends Controller
     /**
      * Lista los departamentos, 32 por página.
      *
-     * @return \Inertia\Response Página React `Departamentos/Indice` con la prop `departments`.
+     * @return \Illuminate\View\View Vista `departamentos.indice` con la variable `departments`.
      */
     public function index()
     {
         // Consulta directa al modelo (aún no pasa por el servicio), 32 por página.
         $departments = departments::paginate(32);
-        // Responde con la página React indicada y le pasa los datos como props.
-        return Inertia::render('Departamentos/Indice', compact('departments'));
+        // Responde con la vista Blade indicada y le pasa los datos.
+        return view('departamentos.indice', compact('departments'));
     }
 
     /**
      * Muestra el formulario de alta.
      *
-     * @return \Inertia\Response Página React `Departamentos/Formulario`.
+     * @return \Illuminate\View\View Vista `departamentos.formulario`.
      */
     public function create()
     {
-        // Responde con la página React indicada y le pasa los datos como props.
-        return Inertia::render('Departamentos/Formulario');
+        // Responde con la vista Blade indicada y le pasa los datos.
+        return view('departamentos.formulario');
     }
 
     /**
@@ -80,13 +79,13 @@ class Departmentscontroller extends Controller
      * Muestra el formulario de edición.
      *
      * @param  int  $id
-     * @return \Inertia\Response Página React `Departamentos/Formulario` con la prop `department`.
+     * @return \Illuminate\View\View Vista `departamentos.formulario` con la variable `department`.
      */
     public function edit(int $id)
     {
         $department = $this->departmentService->find($id);
-        // Responde con la página React indicada y le pasa los datos como props.
-        return Inertia::render('Departamentos/Formulario', compact('department'));
+        // Responde con la vista Blade indicada y le pasa los datos.
+        return view('departamentos.formulario', compact('department'));
     }
 
     /**

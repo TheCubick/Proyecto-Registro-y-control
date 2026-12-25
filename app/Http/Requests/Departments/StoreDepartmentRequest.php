@@ -9,7 +9,7 @@ use Illuminate\Foundation\Http\FormRequest;
  * Valida los datos para el alta de un departamento.
  *
  * Laravel ejecuta esta clase antes de entrar al controlador: si la validación
- * falla, redirige de vuelta con los errores, que Inertia expone en `form.errors`.
+ * falla, redirige de vuelta con los errores, que Blade expone en `$errors`.
  * Regla de negocio: El nombre debe ser único en la tabla `departments`.
  */
 class StoreDepartmentRequest extends FormRequest
@@ -30,7 +30,7 @@ class StoreDepartmentRequest extends FormRequest
      */
     public function rules(): array
     {
-        // Reglas por campo; si alguna falla, Laravel redirige con los errores a `form.errors`.
+        // Reglas por campo; si alguna falla, Laravel redirige con los errores (`$errors` en Blade).
         return [
             'name' => 'required|string|max:255|unique:departments,name',
             'building_floor' => 'required|string|max:255',

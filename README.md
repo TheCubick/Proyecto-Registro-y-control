@@ -4,8 +4,7 @@ Aplicación web *full-stack* para registrar y auditar el flujo de **personas** y
 
 ![PHP](https://img.shields.io/badge/PHP-8.4-777BB4?logo=php&logoColor=white)
 ![Laravel](https://img.shields.io/badge/Laravel-13-FF2D20?logo=laravel&logoColor=white)
-![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
-![Inertia](https://img.shields.io/badge/Inertia.js-3-9553E9)
+![Alpine.js](https://img.shields.io/badge/Alpine.js-3-8BC0D0?logo=alpinedotjs&logoColor=black)
 ![Tailwind](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-Render-2496ED?logo=docker&logoColor=white)
@@ -27,7 +26,7 @@ Aplicación web *full-stack* para registrar y auditar el flujo de **personas** y
 | Capa | Tecnología |
 |---|---|
 | Backend | PHP 8.4, Laravel 13 (controladores, servicios y FormRequests) |
-| Frontend | React 19, Inertia.js 3, Vite 8 |
+| Frontend | Blade (componentes), Alpine.js 3, Vite 8 |
 | Estilos | Tailwind CSS 4, sistema de diseño Cobalt Flow |
 | Base de datos | PostgreSQL |
 | Pruebas | PHPUnit 12 |

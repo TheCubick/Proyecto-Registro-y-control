@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use Inertia\Inertia;
 
 /**
  * Controlador de acción única para la página de inicio (ruta `/`).
@@ -13,11 +12,11 @@ class homecontroller extends Controller
     /**
      * Muestra el panel principal.
      *
-     * @return \Inertia\Response Página React `Inicio/Indice`.
+     * @return \Illuminate\View\View Vista `inicio.indice`.
      */
     public function __invoke()
     {
-        // Solo renderiza la página React de inicio; no consulta datos.
-        return Inertia::render('Inicio/Indice');
+        // Solo renderiza la vista de inicio; no consulta datos.
+        return view('inicio.indice');
     }
 }

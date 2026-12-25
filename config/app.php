@@ -69,8 +69,8 @@ return [
     |
     */
 
-    // Zona horaria de la app: UTC (pendiente decidir una local para las horas de entrada/salida).
-    'timezone' => 'UTC',
+    // Hora local del edificio: las vistas Blade formatean las fechas en el servidor con esta zona.
+    'timezone' => 'America/Mexico_City',
 
     /*
     |--------------------------------------------------------------------------
