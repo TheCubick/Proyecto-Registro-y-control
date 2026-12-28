@@ -13,16 +13,16 @@ Sistema de Registro y Control de Accesos (curso de Laravel): registra personas y
 
 Stack: PHP 8.4 / Laravel 13, Blade + Alpine.js 3, Vite 8, Tailwind 4, PostgreSQL en todos los entornos (local, tests y producción).
 
-**Migración en curso (rama `blade-mysql`)**: por indicación del jefe del usuario, el proyecto pasa a Blade y MySQL. El frontend ya está migrado (2026-12-23); **la base de datos todavía es PostgreSQL** (ver Estado). La versión en React + Inertia sigue en `main`. No volver a introducir React ni Inertia en esta rama.
+**Rama `blade-mysql`**: por recomendación de alguien del trabajo del usuario, el frontend pasó a Blade (migrado el 2026-12-23). La versión en React + Inertia sigue en `main`; no volver a introducir React ni Inertia en esta rama. **La base de datos se queda en PostgreSQL** (decidido el 2026-12-27): la migración a MySQL que sugiere el nombre de la rama se descartó.
 
-Entorno de desarrollo: el proyecto vive en WSL (Ubuntu) dentro de Windows, en `/home/pablo/proyectos/servicio_social`; los comandos se corren en la terminal de WSL y VS Code usa la extensión remota de WSL. Para abrir el servidor desde Windows, `localhost:8000` suele funcionar directo. Playwright/Chrome en WSL necesita librerías del sistema que se instalan con `sudo`.
+Entorno de desarrollo (desde 2026-12-27): Windows 11 nativo, ya no WSL. PHP 8.4 y Composer con Laravel Herd (`herd use 8.4`; también hay 8.5 y 8.6 instalados, y XAMPP se quitó del PATH), Node, y PostgreSQL 18 como servicio de Windows (`postgresql-x64-18`, puerto 5432) con pgAdmin 4. Las bases son `servicio_social` y `servicio_social_test`; el usuario y la contraseña van en `.env`. El repo está dentro de OneDrive, que puede hacer lento `vendor/` y `node_modules/`.
 
 ## Comandos
 
 ```bash
-composer run dev                          # servidor + Vite en una terminal (alternativa: `php artisan serve` y `npm run dev` por separado)
+composer run dev                          # servidor (:8000) + cola + Vite (:5173) en una terminal (alternativa: `php artisan serve` y `npm run dev` por separado)
 npm run build                             # genera public/build (sin esto: "Vite manifest not found")
-php artisan migrate --seed                # requiere Postgres local (base servicio_social, rol curso, ver .env) y APP_KEY
+php artisan migrate --seed                # requiere Postgres local (base servicio_social, usuario en .env) y APP_KEY
 composer test                             # limpia config y corre toda la suite
 php artisan test --filter=VisitsCrudTest  # un archivo / un método
 ```
@@ -83,12 +83,11 @@ Todo el código propio tiene comentarios breves en español encima de cada bloqu
 - Colores fijos por módulo (Visitas = cobalto, Visitantes = cielo, Departamentos = violeta, Usuarios = ámbar) y por estado (dentro = esmeralda, completado = gris, cancelado = rosa); sistema de diseño "Cobalt Flow" (`#3d52d5`).
 - Estados de visita: `dentro | completado | cancelado`; roles de usuario: `admin | recepcion | guardia`.
 
-## Estado (al 2026-12-23)
+## Estado (al 2026-12-27)
 
 Hecho: CRUD de departamentos, visitantes y visitas; vistas y rutas de usuarios; frontend completo en Blade + Alpine.js.
 
 Pendiente (detalle y pistas en `docs/backend_rutas.md` §5–6 y `docs/frontend_rutas.md` §8–9):
-- **Pasar a MySQL** (siguiente paso acordado): instalar MySQL en WSL, crear `servicio_social` y `servicio_social_test`, y cambiar `.env`, `.env.example`, `phpunit.xml`, `Dockerfile` (`pdo_pgsql` → `pdo_mysql`) y `render.yaml`. No hay SQL propio de Postgres en el código. Render no ofrece MySQL administrado: falta decidir el hosting.
 - **No hay autenticación**: todas las rutas son públicas y las FormRequests devuelven `authorize(): true`; la columna `users.role` no se usa. No existe RBAC.
 - **Usuarios a medias**: `UserController` no valida (faltan `StoreUserRequest`/`UpdateUserRequest`; un correo repetido da error 500) e ignora el rol que muestra el formulario (`role` tampoco está en `#[Fillable]`; la BD pone `admin` por defecto).
 - No existe el módulo de vehículos ni el botón "Marcar Salida".
